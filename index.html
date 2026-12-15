@@ -110,15 +110,15 @@ footer{max-width:720px;margin:0 auto;padding:0 24px 22px;font-size:12px}.warning
   }
   function balanced() {
     const due = shuffle(pending());
-    const freshLA = shuffle(bank.filter(q => q[1]===modes.la&&!due.includes(q)));
-    const freshCA = shuffle(bank.filter(q => q[1]===modes.ca&&!due.includes(q)));
-    const picks = due.slice(0,2);
-    for (let i=0;picks.length<6;i++) {
-      const list=i%2===0? freshLA : freshCA;
-      if (i>40) break;
-      if (list.length) picks.push(list.shift());
+    const picks = due.slice(0, 2);
+    const dueSet = new Set(due);
+    for (const subject of [modes.la, modes.ca]) {
+      const fresh = shuffle(bank.filter(q => q[1] === subject && !dueSet.has(q)));
+      const backfill = due.filter(q => q[1] === subject && !picks.includes(q));
+      const quota = 3 - picks.filter(q => q[1] === subject).length;
+      picks.push(...fresh.concat(backfill).slice(0, quota));
     }
-    return shuffle(picks).slice(0,6);
+    return shuffle(picks);
   }
   function start(mode) {
     const picked = mode==='review'? shuffle(pending()).slice(0,6) :
@@ -202,3 +202,4 @@ footer{max-width:720px;margin:0 auto;padding:0 24px 22px;font-size:12px}.warning
 })();
 </script>
 </body></html>
+
