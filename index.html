@@ -25,7 +25,7 @@ button:disabled{cursor:default;color:#687670}.primary{background:var(--green);bo
 .key{display:grid;place-items:center;min-height:28px;font-size:13px;border-radius:7px;background:#eef1ed;color:#3f554d}.answer.correct{background:var(--pale);border-color:#629d86;color:var(--green)}.answer.wrong{background:var(--badp);border-color:#d4907c;color:var(--bad)}
 .feedback{border-radius:12px;padding:12px 14px;margin:12px 0 10px;background:var(--pale)}.feedback.bad{background:var(--badp)}
 .judgment{font-weight:800;color:var(--green)}.bad .judgment{color:var(--bad)}.reason{margin:3px 0 4px;white-space:pre-line}.cue{font-size:13px;color:var(--dim);white-space:pre-line}
-.feedback details{margin-top:6px;font-size:13px;color:var(--dim)}.feedback details summary{cursor:pointer;font-weight:650;color:var(--ink)}.feedback details p{margin:6px 0 0;white-space:pre-line}
+.feedback details{margin-top:6px;font-size:13px;color:var(--dim)}.feedback details summary{cursor:pointer;font-weight:650;color:var(--green);padding:4px 0}.feedback details p{margin:6px 0 0;white-space:pre-line}
 #next{width:100%}.score{font:750 clamp(44px,10vw,74px)/1.2 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.06em;color:var(--green);margin:7px 0 10px}
  .sources{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.sources p{color:var(--dim);font-size:13px}.source-links{display:flex;flex-wrap:wrap;gap:4px 14px}.source-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:700;text-underline-offset:3px}.source-links a:focus-visible{outline:3px solid var(--green);outline-offset:3px}footer{max-width:720px;margin:0 auto;padding:0 24px 22px;font-size:12px}.warning{border:1px solid #e1ac9e;padding:8px;border-radius:8px;color:var(--bad);margin-top:8px}
 h3{font-size:19px;line-height:1.45;margin:0 0 10px}
@@ -47,6 +47,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 .correct-opt{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:650;white-space:nowrap;min-height:44px;padding:0 2px;cursor:pointer}.correct-opt input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--green)}
 .scaffold{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px;background:#fcfcfa}
 .scaffold details{margin-top:8px}.scaffold summary{cursor:pointer;font-weight:650;font-size:14px}.scaffold ul{margin:8px 0 0;padding-left:1.2em;font-size:13px;color:var(--dim)}
+#rerollBtn{width:100%;margin-top:8px}
 .form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.form-actions button{flex:1 1 140px}
 .preview-label{font-size:12px;letter-spacing:.08em;color:var(--green);font-weight:740;margin:18px 0 8px}
 #pvReset{width:100%;margin-top:4px}
@@ -83,7 +84,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <div class="eyebrow" id="topic"></div>
 <h2 id="question" tabindex="-1"></h2>
 <div class="choices" id="choices"></div>
-<div id="feedback" class="feedback" aria-live="polite" hidden><strong id="judgment" class="judgment"></strong><p id="reason" class="reason"></p><p id="cue" class="cue"></p><details id="moreBox" hidden><summary>もっとくわしく</summary><p id="more"></p></details></div>
+<div id="feedback" class="feedback" aria-live="polite" hidden><strong id="judgment" class="judgment"></strong><p id="reason" class="reason"></p><p id="cue" class="cue"></p><details id="moreBox" hidden><summary>くわしい解説をひらく</summary><p id="more"></p></details></div>
 <button type="button" id="next" class="primary" hidden>次の問題 →</button>
 </article>
 </section>
@@ -101,6 +102,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <p class="meta" id="editorSummary"></p>
 <div class="editor-actions">
 <button type="button" class="primary" id="addQuestion">新規追加</button>
+<button type="button" id="randomAdd">ランダム生成</button>
 <button type="button" id="exportBtn">JSONで書き出す</button>
 <button type="button" id="importBtn">JSONを取り込む</button>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -126,13 +128,16 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <div class="scaffold">
 <label for="templateSelect"><strong>補助輪: 型テンプレートから下書きを作る</strong></label>
 <select id="templateSelect"><option value="">テンプレートを選ぶ…</option></select>
+<button type="button" id="rerollBtn" hidden>別の数値で作る</button>
+<p class="note">型を選ぶと数値・選択肢・正解・解説が自動で入ります。気になる所は直してから保存できます。</p>
 <details>
 <summary>書き方のヒント（線形代数・微積分の型）</summary>
 <ul>
+<li>型を選ぶと数値がランダムに入る。「別の数値で作る」で何度でも作り直せる。</li>
 <li>1問で確かめる判断は1つに絞る。計算は紙、画面では「どの手順から入るか」を選ばせる。</li>
 <li>選択肢は正解1つ＋まぎらわしい誤答3つ。誤答は、符号・次数・分母・固有値の対応など実際に落としやすい所から作る。</li>
 <li>解説は「なぜその手順か→計算の入口」、紙で確認は答案に書く一言（例: 特性方程式を書いてから因数分解）。</li>
-<li>もっとくわしい解説は任意。長く書きたいときだけ入れると、正解後に開いて読める。</li>
+<li>解説は短い文を「短い解説」に、くわしい手順や理由を「長い解説」に書ける。答えたあとは短い解説がすぐ出て、長い解説は「くわしい解説をひらく」で展開する。</li>
 <li>単元は資料の分類に合わせる（例: 階数 / 固有値 / 対角化 / 直交対角化 / 逆行列 / 連立方程式 / 極限 / テイラー展開 / ヘッセ行列 / 重積分 / 広義積分 / 定積分の技巧）。</li>
 </ul>
 </details>
@@ -148,9 +153,9 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <div class="choice-row"><input id="fChoice2" placeholder="選択肢3" aria-label="選択肢3"><label class="correct-opt"><input type="radio" name="correct" value="2"> 正解</label></div>
 <div class="choice-row"><input id="fChoice3" placeholder="選択肢4" aria-label="選択肢4"><label class="correct-opt"><input type="radio" name="correct" value="3"> 正解</label></div>
 </fieldset>
-<div class="field"><label for="fReason">解説（正誤のあとに出る）</label><textarea id="fReason" rows="2"></textarea></div>
+<div class="field"><label for="fReason">短い解説（正誤のあとすぐ出る）</label><textarea id="fReason" rows="2"></textarea></div>
 <div class="field"><label for="fCue">「紙で確認」の一言</label><input id="fCue"></div>
-<div class="field"><label for="fMore">もっとくわしい解説（任意・正解後に開いて読める）</label><textarea id="fMore" rows="2"></textarea></div>
+<div class="field"><label for="fMore">長い解説（任意・「くわしい解説をひらく」で展開）</label><textarea id="fMore" rows="3"></textarea></div>
 <div id="formError" class="err" role="alert" hidden></div>
 <div class="form-actions">
 <button type="button" id="previewBtn">プレビュー</button>
@@ -163,7 +168,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <div class="eyebrow" id="pvTopic"></div>
 <h2 id="pvQuestion"></h2>
 <div class="choices" id="pvChoices"></div>
-<div id="pvFeedback" class="feedback" aria-live="polite" hidden><strong id="pvJudgment" class="judgment"></strong><p id="pvReason" class="reason"></p><p id="pvCue" class="cue"></p><details id="pvMoreBox" hidden><summary>もっとくわしく</summary><p id="pvMore"></p></details></div>
+<div id="pvFeedback" class="feedback" aria-live="polite" hidden><strong id="pvJudgment" class="judgment"></strong><p id="pvReason" class="reason"></p><p id="pvCue" class="cue"></p><details id="pvMoreBox" hidden><summary>くわしい解説をひらく</summary><p id="pvMore"></p></details></div>
 <button type="button" id="pvReset" hidden>もう一度ためす</button>
 </article>
 <p class="note" id="previewNote" hidden>選択肢をタップすると、出題時と同じ正誤・解説・紙で確認が出ます。保存前にこの見た目を確認してください。</p>
@@ -447,53 +452,256 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   }
 
   // ---------- 問題を編集 ----------
+  const rndInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pickOne = arr => arr[Math.floor(Math.random() * arr.length)];
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; };
+  const fmtInt = n => String(n).replace('-', '−');
+  const SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  const sup = n => String(n).split('').map(c => SUP[c] || c).join('');
+  const fact = n => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
+  function rat(p, q = 1) {
+    if (q < 0) { p = -p; q = -q; }
+    const g = gcd(p, q); p /= g; q /= g;
+    if (q === 1) return fmtInt(p);
+    return (p < 0 ? '−' + Math.abs(p) : String(p)) + '/' + q;
+  }
+  function piFmt(p, q = 1) {
+    const g = gcd(p, q); p /= g; q /= g;
+    if (q === 1) return p === 1 ? 'π' : p + 'π';
+    return (p === 1 ? 'π/' + q : p + 'π/' + q);
+  }
+  function sqrtPiFmt(p, q = 1) {
+    const g = gcd(p, q); p /= g; q /= g;
+    if (q === 1) return p === 1 ? '√π' : p + '√π';
+    return (p === 1 ? '√π/' + q : p + '√π/' + q);
+  }
+  function choiceSet(correct, wrongs) {
+    const pool = [correct];
+    wrongs.forEach(v => { if (!pool.includes(v)) pool.push(v); });
+    if (pool.length < 4) return null;
+    const opts = pool.slice(0, 4);
+    const order = shuffle([0, 1, 2, 3]);
+    return {choices: order.map(i => opts[i]), answer: order.indexOf(0)};
+  }
+  const rowFmt = row => '[' + row.map(fmtInt).join(', ') + ']';
+  function polyTerm(c, v, first) {
+    const sign = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + ');
+    return sign + (Math.abs(c) === 1 ? '' : Math.abs(c)) + v;
+  }
+  const powFmt = (c, n) => (c < 0 ? '(' + fmtInt(c) + ')' : fmtInt(c)) + sup(n);
+
+  // 型テンプレート。数値は毎回ランダムに作り、選択肢・正解・解説も式から組み立てる。
   const templates = [
-    {name: '固有値（2次行列）', subject: '線形代数', topic: '固有値',
-      question: 'A = [[4, 1], [2, 3]] の固有値の組は？', choices: ['2 と 5', '1 と 10', '3 と 4', '−2 と 5'], answer: 0,
-      reason: '対角和は 4+3=7、行列式は 4×3−1×2=10。特性方程式 λ²−7λ+10=0 を解いて 2 と 5。',
-      cue: '特性方程式 det(A−λI)=0 を書いてから因数分解する。'},
-    {name: '対角化と固有ベクトルの対応', subject: '線形代数', topic: '対角化',
-      question: 'A = [[2, 1], [1, 2]] を、固有ベクトル (1, −1) を1列目に置く P で対角化する。D の (1,1) 成分は？', choices: ['1', '2', '3', '−1'], answer: 0,
-      reason: 'A(1,−1)ᵀ = (1,−1)ᵀ なので (1,−1) は固有値1の固有ベクトル。P の1列目に対応する D の (1,1) 成分は1。',
-      cue: 'P の列の順番と D の対角成分の順番をそろえ、Av=λv で対応を確かめる。'},
-    {name: '階数（行の独立性）', subject: '線形代数', topic: '階数',
-      question: 'A = [[1, 2, 3], [2, 4, 6], [0, 1, 0]] の階数は？', choices: ['0', '1', '2', '3'], answer: 2,
-      reason: '第2行は第1行の2倍。第1行 (1,2,3) と第3行 (0,1,0) は1次独立なので、階数は2。',
-      cue: '行基本変形で0でない行が何本残るか数える。'},
-    {name: '実対称行列の固有値', subject: '線形代数', topic: '直交対角化',
-      question: '実対称行列 A = [[3, 1], [1, 3]] の固有値を小さい順に並べると？', choices: ['2 と 4', '1 と 8', '3 と 3', '−2 と 4'], answer: 0,
-      reason: '特性方程式は (3−λ)²−1=0 より λ=2, 4。実対称行列なので固有値は実数で、直交行列で対角化できる。',
-      cue: '実対称行列は固有値が実数。特性方程式を書いて解く。'},
-    {name: '円板上の重積分（対称性）', subject: '微積分', topic: '重積分',
-      question: '単位円板 D: x²+y²≤1 上で ∬ x² dxdy の値は？', choices: ['π/4', 'π/2', 'π', 'π/8'], answer: 0,
-      reason: '対称性より ∬ x² = ∬ y²。∬ (x²+y²) = ∫₀²π dθ ∫₀¹ r³ dr = π/2。よって ∬ x² = π/4。',
-      cue: '極座標で x²+y²=r²、面積要素は r dr dθ。対称性で半分にする。'},
-    {name: 'ガウス積分の導出', subject: '微積分', topic: '広義積分',
-      question: 'I = ∫₀^∞ e^(−x²) dx の値は？', choices: ['√π', '√π/2', 'π/2', '1'], answer: 1,
-      reason: 'I² = ∬ e^(−x²−y²) dxdy（第1象限）= ∫₀^(π/2) dθ ∫₀^∞ e^(−r²) r dr = π/4。I>0 より I=√π/2。',
-      cue: 'I² を作って極座標に変える。全実数範囲なら √π。'},
-    {name: 'ヘッセ行列で鞍点判定', subject: '微積分', topic: 'ヘッセ行列',
-      question: 'f(x,y)=x²−y² の原点は？', choices: ['極小点', '極大点', '鞍点', '判定不能'], answer: 2,
-      reason: '∇f=(2x,−2y) より原点は停留点。ヘッセ行列は diag(2,−2) で det H=−4<0。x² は増え、−y² は減るので鞍点。',
-      cue: '停留点を出してから、ヘッセ行列の行列式と f_xx の符号を見る。'},
-    {name: 'マクローリン展開の係数', subject: '微積分', topic: 'テイラー展開',
-      question: 'eˣ を x=0 まわりで展開したとき、x² の係数は？', choices: ['1/2', '1', '1/6', '2'], answer: 0,
-      reason: 'eˣ = 1 + x + x²/2! + x³/3! + … なので、x² の係数は 1/2。',
-      cue: 'n次の項は f⁽ⁿ⁾(0)/n! で作る。'},
-    {name: 'キングプロパティ（区間反転）', subject: '微積分', topic: '定積分の技巧',
-      question: '∫₀^(π/2) sin x/(sin x+cos x) dx の値は？', choices: ['π/4', 'π/2', '1', 'π'], answer: 0,
-      reason: 'x→π/2−x の置換で I = ∫₀^(π/2) cos x/(sin x+cos x) dx。2I = ∫₀^(π/2) 1 dx = π/2 なので I=π/4。',
-      cue: 'x→(a+b−x) で分母がそろい、足すと1になる形を探す。'},
-    {name: '行列式のスカラー倍', subject: '線形代数', topic: '行列式',
-      question: '3次正方行列 A の行列式が 3 のとき、det(2A) は？', choices: ['6', '24', '8', '12'], answer: 1,
-      reason: 'n次正方行列では det(cA)=cⁿ det A。3次なので 2³×3=24。',
-      cue: '定数倍は次数ぶん掛ける。各行に c が掛かると考える。'}
+    {name: '固有値（三角行列）', subject: '線形代数', topic: '固有値', gen() {
+      while (true) {
+        const p = rndInt(-6, 7), q = rndInt(-6, 7), r = rndInt(-4, 4);
+        if (p === q || r === 0 || r === p || r === q) continue;
+        const correct = fmtInt(p) + ' と ' + fmtInt(q);
+        const cs = choiceSet(correct, [
+          fmtInt(p) + ' と ' + fmtInt(r), fmtInt(q) + ' と ' + fmtInt(r),
+          fmtInt(p + q) + ' と ' + fmtInt(p * q), fmtInt(p) + ' と ' + fmtInt(p + q)
+        ]);
+        if (!cs) continue;
+        return {
+          question: 'A = [[' + fmtInt(p) + ', ' + fmtInt(r) + '], [0, ' + fmtInt(q) + ']] の固有値の組は？',
+          choices: cs.choices, answer: cs.answer,
+          reason: '上三角行列の固有値は対角成分。対角成分は ' + fmtInt(p) + ' と ' + fmtInt(q) + ' なので、固有値は ' + fmtInt(p) + ' と ' + fmtInt(q) + '。',
+          more: 'A は上三角行列なので、固有方程式 det(λI−A) = (λ−' + fmtInt(p) + ')(λ−' + fmtInt(q) + ') = 0 になる。\n一般の2次行列では det(λI−A) = λ² − (対角和)λ + det A を解くが、三角行列なら対角和が ' + fmtInt(p + q) + '、行列式が ' + fmtInt(p * q) + ' となり、因数分解すれば対角成分がそのまま固有値だと分かる。\n右上の ' + fmtInt(r) + ' は固有値に影響しない。',
+          cue: '上三角か下三角かを先に見る。'
+        };
+      }
+    }},
+    {name: '対角化と固有ベクトルの対応', subject: '線形代数', topic: '対角化', gen() {
+      while (true) {
+        const a = rndInt(-5, 6), b = rndInt(1, 6);
+        const lam = a - b, other = a + b;
+        if (lam === other) continue;
+        const cs = choiceSet(fmtInt(lam), [fmtInt(other), fmtInt(a), fmtInt(-b), fmtInt(b), fmtInt(lam + 1)]);
+        if (!cs) continue;
+        return {
+          question: 'A = [[' + fmtInt(a) + ', ' + fmtInt(b) + '], [' + fmtInt(b) + ', ' + fmtInt(a) + ']] を、固有ベクトル (1, −1) を1列目に置く P で対角化する。D の (1,1) 成分は？',
+          choices: cs.choices, answer: cs.answer,
+          reason: 'A(1,−1)ᵀ = (' + fmtInt(a - b) + ', ' + fmtInt(b - a) + ')ᵀ = ' + fmtInt(lam) + '(1,−1)ᵀ。よって (1,−1) は固有値 ' + fmtInt(lam) + ' の固有ベクトルで、P の1列目に対応する D の (1,1) 成分は ' + fmtInt(lam) + '。',
+          more: 'A に (1,−1)ᵀ を掛けると (' + fmtInt(a - b) + ', ' + fmtInt(b - a) + ')ᵀ = ' + fmtInt(lam) + '(1,−1)ᵀ。\nよって (1,−1) は固有値 ' + fmtInt(lam) + ' の固有ベクトル。P の1列目が (1,−1) なので、P⁻¹AP の (1,1) 成分は ' + fmtInt(lam) + ' になる。\nもう一方の固有ベクトル (1,1) の固有値は ' + fmtInt(other) + '。D の対角成分は P の列の順番に並ぶ。',
+          cue: 'P の列の順番と D の対角成分の順番をそろえ、Av=λv で対応を確かめる。'
+        };
+      }
+    }},
+    {name: '階数（行の独立性）', subject: '線形代数', topic: '階数', gen() {
+      while (true) {
+        const m = rndInt(1, 4), n = rndInt(1, 4), k = rndInt(2, 3), p = rndInt(1, 4);
+        const rankOne = Math.random() < 0.2;
+        const A = [[1, m, n], [k, k * m, k * n], rankOne ? [0, 0, 0] : [0, p, 0]];
+        const answerRank = rankOne ? 1 : 2;
+        const cs = choiceSet(String(answerRank), ['0', '1', '2', '3']);
+        if (!cs) continue;
+        return {
+          question: 'A = [' + A.map(rowFmt).join(', ') + '] の階数は？',
+          choices: cs.choices, answer: cs.answer,
+          reason: rankOne
+            ? '第2行は第1行の ' + k + ' 倍。第3行はゼロなので、0でない独立な行は第1行だけ。階数は1。'
+            : '第2行は第1行の ' + k + ' 倍。第1行 (1, ' + m + ', ' + n + ') と第3行 (0, ' + p + ', 0) は1次独立なので、階数は2。',
+          more: rankOne
+            ? '行基本変形で第2行から第1行の ' + k + ' 倍を引くとゼロ行になり、第3行もゼロ。\n0でない行は第1行 (1, ' + m + ', ' + n + ') の1本だけなので、階数は1。'
+            : '第2行は第1行の ' + k + ' 倍なので、行基本変形で消せる。\n残る第1行 (1, ' + m + ', ' + n + ') と第3行 (0, ' + p + ', 0) は、第1成分がそれぞれ 1 と 0 で、第3行がゼロでないため1次独立。\n0でない行が2本残るので、階数は2。',
+          cue: '行基本変形で0でない行が何本残るか数える。'
+        };
+      }
+    }},
+    {name: '実対称行列の固有値', subject: '線形代数', topic: '直交対角化', gen() {
+      while (true) {
+        const a = rndInt(-5, 6), b = rndInt(1, 6);
+        const l1 = a - b, l2 = a + b;
+        const cs = choiceSet(fmtInt(l1) + ' と ' + fmtInt(l2), [
+          fmtInt(a) + ' と ' + fmtInt(b), fmtInt(l2) + ' と ' + fmtInt(l1),
+          fmtInt(l1) + ' と ' + fmtInt(a + 1), fmtInt(a) + ' と ' + fmtInt(l2)
+        ]);
+        if (!cs) continue;
+        return {
+          question: '実対称行列 A = [[' + fmtInt(a) + ', ' + fmtInt(b) + '], [' + fmtInt(b) + ', ' + fmtInt(a) + ']] の固有値を小さい順に並べると？',
+          choices: cs.choices, answer: cs.answer,
+          reason: '固有方程式 det(A−λI) = (' + fmtInt(a) + '−λ)²−' + b + '² = 0 より λ = ' + fmtInt(a) + '±' + b + '。小さい順に ' + fmtInt(l1) + ', ' + fmtInt(l2) + '。実対称行列は直交行列で対角化できる。',
+          more: 'A−λI = [[' + fmtInt(a) + '−λ, ' + fmtInt(b) + '], [' + fmtInt(b) + ', ' + fmtInt(a) + '−λ]]。\n行列式は (' + fmtInt(a) + '−λ)²−' + b + '² = (' + fmtInt(l1) + '−λ)(' + fmtInt(l2) + '−λ)。\nよって固有値は λ=' + fmtInt(l1) + ' と λ=' + fmtInt(l2) + '。\n固有ベクトルはそれぞれ (1,−1) と (1,1)。b>0 なので小さい順は ' + fmtInt(l1) + ', ' + fmtInt(l2) + '。',
+          cue: '実対称行列は固有値が実数。特性方程式を書いて解く。'
+        };
+      }
+    }},
+    {name: '円板上の重積分（対称性）', subject: '微積分', topic: '重積分', gen() {
+      while (true) {
+        const R = rndInt(1, 4), R2 = R * R, R4 = R2 * R2;
+        const useSum = Math.random() < 0.5;
+        const q = useSum ? 2 : 4;
+        const correct = piFmt(R4, q);
+        const cs = choiceSet(correct, [piFmt(R4 * 2, q), piFmt(R4, q * 2), piFmt(R4 * 4, q)]);
+        if (!cs) continue;
+        return {
+          question: '円板 D: x²+y²≤' + R2 + ' 上で ' + (useSum ? '∬ (x²+y²) dxdy' : '∬ x² dxdy') + ' の値は？',
+          choices: cs.choices, answer: cs.answer,
+          reason: useSum
+            ? '極座標で x²+y²=r²、面積要素は r dr dθ。∫₀²π dθ ∫₀^' + R + ' r³ dr = 2π·' + R + '⁴/4 = ' + correct + '。'
+            : '対称性より ∬ x² = ∬ y²。∬ (x²+y²) = ∫₀²π dθ ∫₀^' + R + ' r³ dr = ' + piFmt(R4, 2) + '。半分にして ∬ x² = ' + correct + '。',
+          more: useSum
+            ? '円板は半径 ' + R + ' の円。x=r cosθ, y=r sinθ と置くと x²+y²=r²、面積要素は dxdy = r dr dθ。\n範囲は 0≤r≤' + R + '、0≤θ≤2π。\n∬(x²+y²) dxdy = ∫₀²π dθ ∫₀^' + R + ' r²·r dr = 2π × ' + R + '⁴/4 = ' + correct + '。'
+            : '対称性から ∬ x² dxdy と ∬ y² dxdy は等しい。だから ∬ x² = (1/2)∬(x²+y²)。\n極座標で x²+y²=r²、dxdy = r dr dθ、0≤r≤' + R + '、0≤θ≤2π。\n∬(x²+y²) = ∫₀²π dθ ∫₀^' + R + ' r³ dr = 2π × ' + R + '⁴/4 = ' + piFmt(R4, 2) + '。\n半分にして ∬ x² = ' + correct + '。',
+          cue: useSum ? '極座標で x²+y²=r²、面積要素は r dr dθ を忘れない。' : '極座標で x²+y²=r²、面積要素は r dr dθ。対称性で半分にする。'
+        };
+      }
+    }},
+    {name: 'ガウス積分の導出', subject: '微積分', topic: '広義積分', gen() {
+      while (true) {
+        const k = rndInt(1, 3), a = k * k;
+        const correct = sqrtPiFmt(1, 2 * k);
+        const cs = choiceSet(correct, ['√π', 'π/2', sqrtPiFmt(1, 4 * k)]);
+        if (!cs) continue;
+        return {
+          question: 'I = ∫₀^∞ e^(−' + (a === 1 ? '' : a) + 'x²) dx の値は？',
+          choices: cs.choices, answer: cs.answer,
+          reason: 'I² = ∬ e^(−' + (a === 1 ? '' : a) + '(x²+y²)) dxdy（第1象限）= ∫₀^(π/2) dθ ∫₀^∞ e^(−' + (a === 1 ? '' : a) + 'r²) r dr = (π/2)·(1/' + (2 * a) + ') = π/' + (4 * a) + '。I>0 より I = √π/(2·' + k + ') = ' + correct + '。',
+          more: 'I = ∫₀^∞ e^(−' + (a === 1 ? '' : a) + 'x²) dx とおいて I² を作る。\nI² = ∫₀^∞∫₀^∞ e^(−' + (a === 1 ? '' : a) + '(x²+y²)) dxdy。\n第1象限を極座標にすると x²+y²=r²、dxdy = r dr dθ、0≤r<∞、0≤θ≤π/2。\nI² = ∫₀^(π/2) dθ ∫₀^∞ e^(−' + (a === 1 ? '' : a) + 'r²) r dr。内側は u=r² と置いて (1/2)∫₀^∞ e^(−' + (a === 1 ? '' : a) + 'u) du = 1/' + (2 * a) + '。\nI² = (π/2)·(1/' + (2 * a) + ') = π/' + (4 * a) + '。I>0 なので I = ' + correct + '。',
+          cue: 'I² を作って極座標に変える。全実数範囲なら √π/' + k + '。'
+        };
+      }
+    }},
+    {name: 'ヘッセ行列で極値判定', subject: '微積分', topic: 'ヘッセ行列', gen() {
+      const a = pickOne([-4, -3, -2, -1, 1, 2, 3, 4]);
+      const b = pickOne([-4, -3, -2, -1, 1, 2, 3, 4]);
+      const type = a > 0 ? (b > 0 ? 0 : 2) : (b < 0 ? 1 : 2);
+      const labels = ['極小点', '極大点', '鞍点', '判定不能'];
+      const cs = choiceSet(labels[type], labels.filter((_, i) => i !== type));
+      const det = 4 * a * b;
+      const concl = type === 0 ? 'det H=' + fmtInt(det) + '>0 かつ f_xx=' + fmtInt(2 * a) + '>0 なので極小点。'
+        : type === 1 ? 'det H=' + fmtInt(det) + '>0 かつ f_xx=' + fmtInt(2 * a) + '<0 なので極大点。'
+        : 'det H=' + fmtInt(det) + '<0 なので鞍点。';
+      return {
+        question: 'f(x,y) = ' + polyTerm(a, 'x²', true) + polyTerm(b, 'y²', false) + ' の原点は？',
+        choices: cs.choices, answer: cs.answer,
+        reason: '∇f より原点は停留点。ヘッセ行列は diag(' + fmtInt(2 * a) + ', ' + fmtInt(2 * b) + ') で det H = ' + fmtInt(det) + '。' + concl,
+        more: 'f(x,y) = ' + polyTerm(a, 'x²', true) + polyTerm(b, 'y²', false) + '。\n偏導関数は f_x = ' + fmtInt(2 * a) + 'x、f_y = ' + fmtInt(2 * b) + 'y なので、原点で両方0になり停留点。\nヘッセ行列は H = [[f_xx, f_xy], [f_xy, f_yy]] = [[' + fmtInt(2 * a) + ', 0], [0, ' + fmtInt(2 * b) + ']]、行列式は det H = ' + fmtInt(det) + '。\n' + concl,
+        cue: '停留点を出してから、ヘッセ行列の行列式と f_xx の符号を見る。'
+      };
+    }},
+    {name: 'マクローリン展開の係数', subject: '微積分', topic: 'テイラー展開', gen() {
+      while (true) {
+        const kind = pickOne(['exp', 'sin', 'cos', 'log']);
+        let n, p, q, expr, cue, rule;
+        if (kind === 'exp') {
+          n = rndInt(3, 5); p = 1; q = fact(n); expr = 'eˣ'; cue = 'n次の項は f⁽ⁿ⁾(0)/n! で作る。';
+          rule = 'eˣ = 1 + x + x²/2! + …。xⁿ の係数は 1/n!。';
+        } else if (kind === 'sin') {
+          n = pickOne([3, 5, 7]); p = ((n - 1) / 2) % 2 === 0 ? 1 : -1; q = fact(n); expr = 'sin x'; cue = 'n次の項は f⁽ⁿ⁾(0)/n! で作る。';
+          rule = 'sin x = x − x³/3! + x⁵/5! − …。xⁿ の係数は (−1)^((n−1)/2)/n!。';
+        } else if (kind === 'cos') {
+          n = pickOne([4, 6]); p = (n / 2) % 2 === 0 ? 1 : -1; q = fact(n); expr = 'cos x'; cue = 'n次の項は f⁽ⁿ⁾(0)/n! で作る。';
+          rule = 'cos x = 1 − x²/2! + x⁴/4! − …。xⁿ の係数は (−1)^(n/2)/n!。';
+        } else {
+          n = pickOne([2, 3, 4, 5]); p = n % 2 === 1 ? 1 : -1; q = n; expr = 'log(1+x)'; cue = '1/(1+x) を積分した形として係数を確認する。';
+          rule = 'log(1+x) = x − x²/2 + x³/3 − …。xⁿ の係数は (−1)^(n+1)/n。';
+        }
+        const correct = rat(p, q);
+        const more = kind === 'exp'
+          ? 'eˣ のマクローリン展開は 1 + x + x²/2! + x³/3! + …。\neˣ は何回微分しても eˣ なので f⁽ⁿ⁾(0)=1。xⁿ の係数は f⁽ⁿ⁾(0)/n! = 1/n!。\nn=' + n + ' なので 1/' + n + '! = 1/' + q + ' = ' + correct + '。'
+          : kind === 'sin'
+            ? 'sin x のマクローリン展開は x − x³/3! + x⁵/5! − …。\n奇数次の項だけが残り、xⁿ の係数は (−1)^((n−1)/2)/n!。\nn=' + n + ' なので ' + correct + ' になる。'
+            : kind === 'cos'
+              ? 'cos x のマクローリン展開は 1 − x²/2! + x⁴/4! − …。\n偶数次の項だけが残り、xⁿ の係数は (−1)^(n/2)/n!。\nn=' + n + ' なので ' + correct + ' になる。'
+              : '1/(1+x) = 1 − x + x² − x³ + … を項別に積分すると log(1+x) = x − x²/2 + x³/3 − …。\nxⁿ の係数は (−1)^(n+1)/n。\nn=' + n + ' なので ' + correct + ' になる。';
+        const wrongs = kind === 'exp' ? [rat(1, n), rat(-1, q), rat(1, fact(n - 1))]
+          : kind === 'log' ? [rat(-p, n), rat(p, n + 1), rat(-p, n + 1)]
+          : [rat(-p, q), rat(1, n), rat(-1, n)];
+        const cs = choiceSet(correct, wrongs);
+        if (!cs) continue;
+        return {
+          question: 'f(x) = ' + expr + ' を x=0 まわりで展開したとき、x' + sup(n) + ' の係数は？',
+          choices: cs.choices, answer: cs.answer,
+          reason: rule + 'n=' + n + ' なので ' + correct + '。',
+          more,
+          cue
+        };
+      }
+    }},
+    {name: '定積分の技巧（ベータ積分）', subject: '微積分', topic: '定積分の技巧', gen() {
+      while (true) {
+        const m = rndInt(1, 3), n = rndInt(1, 3);
+        const num = fact(m) * fact(n), den = fact(m + n + 1);
+        const correct = rat(num, den);
+        const cs = choiceSet(correct, [rat(1, m + n + 1), rat(1, m + n), rat(1, (m + 1) * (n + 1))]);
+        if (!cs) continue;
+        return {
+          question: '∫₀¹ x' + sup(m) + '(1−x)' + sup(n) + ' dx の値は？',
+          choices: cs.choices, answer: cs.answer,
+          reason: 'ベータ積分の公式 m!n!/(m+n+1)! を使う。m=' + m + ', n=' + n + ' なので ' + m + '!' + n + '!/' + (m + n + 1) + '! = ' + num + '/' + den + ' = ' + correct + '。',
+          more: '∫₀¹ x' + sup(m) + '(1−x)' + sup(n) + ' dx はベータ関数 B(m+1, n+1) = Γ(m+1)Γ(n+1)/Γ(m+n+2) = m!n!/(m+n+1)!。\n部分積分を繰り返しても同じ公式になる。\nm=' + m + ', n=' + n + ' を代入すると ' + m + '!' + n + '!/' + (m + n + 1) + '! = ' + num + '/' + den + ' = ' + correct + '。',
+          cue: 'x→1−x の対称性か、ベータ積分の公式 m!n!/(m+n+1)! を使う。'
+        };
+      }
+    }},
+    {name: '行列式のスカラー倍', subject: '線形代数', topic: '行列式', gen() {
+      while (true) {
+        const n = pickOne([2, 3, 4]);
+        const c = pickOne([-3, -2, -1, 2, 3]);
+        const d = pickOne([-4, -3, -2, -1, 1, 2, 3, 4]);
+        const cn = Math.pow(c, n), correctVal = cn * d;
+        const correct = fmtInt(correctVal);
+        const cs = choiceSet(correct, [
+          fmtInt(c * d), fmtInt(cn), fmtInt(-correctVal), fmtInt(Math.pow(c, n - 1) * d), fmtInt(2 * correctVal)
+        ]);
+        if (!cs) continue;
+        return {
+          question: n + '次正方行列 A の行列式が ' + fmtInt(d) + ' のとき、det(' + (c === -1 ? '−' : fmtInt(c)) + 'A) は？',
+          choices: cs.choices, answer: cs.answer,
+          reason: 'n次正方行列では det(tA) = tⁿ det A。t=' + fmtInt(c) + ', n=' + n + ', det A=' + fmtInt(d) + ' なので ' + powFmt(c, n) + ' × ' + fmtInt(d) + ' = ' + correct + '。',
+          more: 'n次正方行列 A を t 倍すると、n 本の行すべてが t 倍になる。\n行列式は多重線形性から行ごとに t をくくり出せるので、det(tA) = tⁿ det A。\nこの問題は n=' + n + ', t=' + fmtInt(c) + ', det A=' + fmtInt(d) + '。\nよって ' + powFmt(c, n) + ' × ' + fmtInt(d) + ' = ' + correct + '。',
+          cue: '定数倍は次数ぶん掛ける。各行に c が掛かると考える。'
+        };
+      }
+    }}
   ];
   let editorMsg = '';
   let formMode = null;
   let previewDraft = null;
   let previewResult = null;
   let pendingImport = null;
+  let currentTemplate = -1;
 
   function setFormError(errs) {
     const box = $('formError');
@@ -578,6 +786,8 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
       mode.kind === 'edit-standard' ? '標準問題 ' + mode.source.id + ' を編集（保存すると編集版を作成）' :
       (mode.source.base ? '編集版を編集' : '自作問題を編集');
     fillForm(mode.kind === 'new' ? null : mode.source);
+    currentTemplate = -1;
+    visible('rerollBtn', false);
     visible('editorList', false); visible('editorForm', true); visible('importPanel', false);
     window.scrollTo(0, 0);
   }
@@ -589,6 +799,8 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   }
   function closeForm() {
     formMode = null;
+    currentTemplate = -1;
+    visible('rerollBtn', false);
     resetPreview(); setFormError([]);
     visible('editorForm', false); visible('editorList', true); visible('importPanel', false);
     refreshEditor();
@@ -817,15 +1029,38 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     sel.replaceChildren(new Option('テンプレートを選ぶ…', ''));
     templates.forEach((t, i) => sel.append(new Option(t.subject + ' / ' + t.topic + ' — ' + t.name, String(i))));
   }
-  function applyTemplate(idx) {
-    const t = templates[Number(idx)];
+  function applyTemplate(idx, skipConfirm) {
+    const i = Number(idx);
+    const t = templates[i];
     if (!t) return;
     const d = readForm();
     const hasContent = d.topic || d.question || d.choices.some(Boolean) || d.reason || d.cue || d.more;
-    if (hasContent && !window.confirm('入力中の内容をテンプレートで置き換えますか？')) { $('templateSelect').value = ''; return; }
-    fillForm(t);
-    $('templateSelect').value = String(idx);
+    if (!skipConfirm && hasContent && !window.confirm('入力中の内容をテンプレートで置き換えますか？')) {
+      $('templateSelect').value = currentTemplate >= 0 ? String(currentTemplate) : '';
+      return;
+    }
+    fillForm(generateFrom(i));
+    currentTemplate = i;
+    $('templateSelect').value = String(i);
+    visible('rerollBtn', true);
     resetPreview(); setFormError([]);
+  }
+  function generateFrom(idx) {
+    const t = templates[idx];
+    const g = t.gen();
+    return {subject: g.subject || t.subject, topic: g.topic || t.topic, question: g.question, choices: g.choices, answer: g.answer, reason: g.reason, cue: g.cue, more: g.more || ''};
+  }
+  function reroll() {
+    if (currentTemplate < 0) return;
+    fillForm(generateFrom(currentTemplate));
+    $('templateSelect').value = String(currentTemplate);
+    visible('rerollBtn', true);
+    resetPreview(); setFormError([]);
+  }
+  function openRandomForm() {
+    openForm({kind: 'new'});
+    $('formTitle').textContent = 'ランダム生成（直して保存できます）';
+    applyTemplate(rndInt(0, templates.length - 1), true);
   }
 
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => start(b.dataset.mode)));
@@ -834,6 +1069,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   $('continueBtn').addEventListener('click', show);
   $('editBtn').addEventListener('click', openEditor);
   $('addQuestion').addEventListener('click', () => openForm({kind: 'new'}));
+  $('randomAdd').addEventListener('click', openRandomForm);
   $('exportBtn').addEventListener('click', exportEdits);
   $('importBtn').addEventListener('click', () => $('importFile').click());
   $('importFile').addEventListener('change', e => importFile(e.target.files[0]));
@@ -845,6 +1081,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   $('previewBtn').addEventListener('click', showPreview);
   $('pvReset').addEventListener('click', () => { previewResult = null; renderPreview(); });
   $('templateSelect').addEventListener('change', e => applyTemplate(e.target.value));
+  $('rerollBtn').addEventListener('click', reroll);
   $('filterSubject').addEventListener('change', refreshEditor);
   $('filterTopic').addEventListener('change', refreshEditor);
   $('filterText').addEventListener('input', refreshEditor);
