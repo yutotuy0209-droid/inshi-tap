@@ -16,25 +16,52 @@ h2{font-size:clamp(22px,4.8vw,32px);line-height:1.48;overflow-wrap:anywhere}h2:f
 button{font:inherit;font-weight:680;line-height:1.35;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:13px 16px;border-radius:12px;min-height:46px}
 button:hover:not(:disabled){border-color:var(--green);background:var(--pale)}button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 button:disabled{cursor:default;color:#687670}.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover:not(:disabled){background:#174c3f}
-.tile{padding:15px;text-align:left}.tile span{display:block;margin-top:4px;font-size:13px;font-weight:450}.mix,.review{grid-column:1/-1}.review{display:flex;justify-content:space-between;align-items:center}
+.tile{padding:15px;text-align:left}.tile span{display:block;margin-top:4px;font-size:13px;font-weight:450}.mix,.review,.edit{grid-column:1/-1}.review{display:flex;justify-content:space-between;align-items:center}
 .review b{margin-left:6px;white-space:nowrap}.sub{margin-top:12px;width:100%}.meta{font-size:13px;margin-top:12px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--dim);font-size:14px}
 .back{min-height:38px;font-weight:600;padding:7px 12px;background:transparent}.meter{height:4px;border-radius:100px;background:var(--line);margin:12px 0 17px}.meter span{display:block;height:100%;background:var(--green);border-radius:100px}
 .card{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 7px 24px #17231d08}.card .eyebrow{margin-bottom:6px}
 .choices{display:grid;gap:8px;margin-top:14px}.answer{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:12px;padding:10px;min-height:54px;text-align:left;font-weight:600}
 .key{display:grid;place-items:center;min-height:28px;font-size:13px;border-radius:7px;background:#eef1ed;color:#3f554d}.answer.correct{background:var(--pale);border-color:#629d86;color:var(--green)}.answer.wrong{background:var(--badp);border-color:#d4907c;color:var(--bad)}
-#feedback{border-radius:12px;padding:12px 14px;margin:12px 0 10px;background:var(--pale)}#feedback.bad{background:var(--badp)}
-#judgment{font-weight:800;color:var(--green)}.bad #judgment{color:var(--bad)}#reason{margin:3px 0 4px}#cue{font-size:13px;color:var(--dim)}
+.feedback{border-radius:12px;padding:12px 14px;margin:12px 0 10px;background:var(--pale)}.feedback.bad{background:var(--badp)}
+.judgment{font-weight:800;color:var(--green)}.bad .judgment{color:var(--bad)}.reason{margin:3px 0 4px;white-space:pre-line}.cue{font-size:13px;color:var(--dim);white-space:pre-line}
+.feedback details{margin-top:6px;font-size:13px;color:var(--dim)}.feedback details summary{cursor:pointer;font-weight:650;color:var(--ink)}.feedback details p{margin:6px 0 0;white-space:pre-line}
 #next{width:100%}.score{font:750 clamp(44px,10vw,74px)/1.2 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.06em;color:var(--green);margin:7px 0 10px}
  .sources{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.sources p{color:var(--dim);font-size:13px}.source-links{display:flex;flex-wrap:wrap;gap:4px 14px}.source-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:700;text-underline-offset:3px}.source-links a:focus-visible{outline:3px solid var(--green);outline-offset:3px}footer{max-width:720px;margin:0 auto;padding:0 24px 22px;font-size:12px}.warning{border:1px solid #e1ac9e;padding:8px;border-radius:8px;color:var(--bad);margin-top:8px}
-@media(max-width:420px){header,main,footer{padding-left:14px;padding-right:14px}main{padding-top:21px}.card{padding:14px}.toolbar{font-size:12px}}
+h3{font-size:19px;line-height:1.45;margin:0 0 10px}
+.editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.editor-actions button{flex:1 1 150px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.filters input{grid-column:1/-1}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical;line-height:1.5}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.qlist{display:grid;gap:10px;margin-top:12px}
+.qrow{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}.qrow.off{background:#fbfbf7}
+.qmeta{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center;font-size:12px;color:var(--dim)}
+.tag{font-size:11px;font-weight:750;letter-spacing:.04em;color:var(--green);background:var(--pale);border-radius:999px;padding:2px 8px}.tag.edited{color:#6a4b00;background:#fbf0d2}.tag.custom{color:#344a7a;background:#e9eefa}.tag.off{color:var(--bad);background:var(--badp)}
+.qtext{margin:6px 0 10px;font-size:15px;line-height:1.55;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qactions{display:flex;flex-wrap:wrap;gap:6px}.qactions button{min-height:38px;padding:6px 11px;font-size:13px;font-weight:600;background:transparent}
+.empty{padding:18px;text-align:center;color:var(--dim);border:1px dashed var(--line);border-radius:14px}
+.field{display:grid;gap:5px;margin-bottom:12px}.field>label,.field>legend{font-size:13px;font-weight:700;color:var(--dim)}
+fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
+.choice-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px}
+.correct-opt{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:650;white-space:nowrap;min-height:44px;padding:0 2px;cursor:pointer}.correct-opt input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--green)}
+.scaffold{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px;background:#fcfcfa}
+.scaffold details{margin-top:8px}.scaffold summary{cursor:pointer;font-weight:650;font-size:14px}.scaffold ul{margin:8px 0 0;padding-left:1.2em;font-size:13px;color:var(--dim)}
+.form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.form-actions button{flex:1 1 140px}
+.preview-label{font-size:12px;letter-spacing:.08em;color:var(--green);font-weight:740;margin:18px 0 8px}
+#pvReset{width:100%;margin-top:4px}
+.import-panel{margin:4px 0 12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.import-panel .changes{margin:8px 0 12px;padding-left:1.2em;font-size:13px;color:var(--dim);max-height:220px;overflow:auto}.import-panel .actions{display:flex;flex-wrap:wrap;gap:8px}.import-panel .actions button{flex:1 1 140px}
+.err{color:var(--bad);font-size:14px;margin:0 0 10px}.err ul{margin:4px 0 0;padding-left:1.2em}
+.note{font-size:12px;color:var(--dim);margin-top:6px}
+@media(max-width:420px){header,main,footer{padding-left:14px;padding-right:14px}main{padding-top:21px}.card{padding:14px}.toolbar{font-size:12px}.filters{grid-template-columns:1fr}.qactions button{flex:1 1 auto}}
 </style>
 </head>
 <body>
 <header><div class="brand">院試タップ</div><div class="badge">線形代数 / 微積分</div></header>
 <main>
 <section id="menu">
-<div class="eyebrow">1セット6問 · 自作問題<span id="bankCount"></span>問</div>
+<div class="eyebrow">1セット6問 · 出題中<span id="bankCount"></span>問</div>
 <h1>解き方を、選ぶ。</h1>
 <p class="lead">式の入力は不要。1つ選ぶと正誤と、次に見るべきポイントが出ます。</p>
 <div class="menu">
@@ -42,6 +69,7 @@ button:disabled{cursor:default;color:#687670}.primary{background:var(--green);bo
 <button type="button" class="tile" data-mode="la">線形代数<span>階数・固有値・対角化など</span></button>
 <button type="button" class="tile" data-mode="ca">微積分<span>極限・積分・ヘッセ行列など</span></button>
 <button type="button" class="tile" data-mode="calc">計算問題だけ<span>紙で計算してからタップ</span></button>
+<button type="button" class="tile edit" id="editBtn">問題を編集<span>自作・編集版・JSONバックアップ</span></button>
 <button type="button" class="tile review" id="reviewBtn" data-mode="review"><strong>間違えた問題だけ</strong><b id="reviewCount">0問</b></button>
 </div>
 <button type="button" class="sub" id="continueBtn" hidden>途中から再開 →</button>
@@ -55,7 +83,7 @@ button:disabled{cursor:default;color:#687670}.primary{background:var(--green);bo
 <div class="eyebrow" id="topic"></div>
 <h2 id="question" tabindex="-1"></h2>
 <div class="choices" id="choices"></div>
-<div id="feedback" aria-live="polite" hidden><strong id="judgment"></strong><p id="reason"></p><p id="cue"></p></div>
+<div id="feedback" class="feedback" aria-live="polite" hidden><strong id="judgment" class="judgment"></strong><p id="reason" class="reason"></p><p id="cue" class="cue"></p><details id="moreBox" hidden><summary>もっとくわしく</summary><p id="more"></p></details></div>
 <button type="button" id="next" class="primary" hidden>次の問題 →</button>
 </article>
 </section>
@@ -66,148 +94,770 @@ button:disabled{cursor:default;color:#687670}.primary{background:var(--green);bo
 <button type="button" class="primary" id="reviewAgain" data-mode="review">間違い直し</button>
 <button type="button" data-home>メニューへ</button>
 </section>
+<section id="editor" hidden>
+<div id="editorList">
+<div class="toolbar"><button type="button" class="back" data-home>‹ メニュー</button><div>問題を編集</div><div></div></div>
+<h2>問題を編集</h2>
+<p class="meta" id="editorSummary"></p>
+<div class="editor-actions">
+<button type="button" class="primary" id="addQuestion">新規追加</button>
+<button type="button" id="exportBtn">JSONで書き出す</button>
+<button type="button" id="importBtn">JSONを取り込む</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+<section id="importPanel" class="import-panel" hidden aria-live="polite">
+<h3>取り込み前の確認</h3>
+<div id="importSummary"></div>
+<ul id="importChanges" class="changes"></ul>
+<div id="importErrors" class="err" hidden></div>
+<div class="actions"><button type="button" class="primary" id="importApply">取り込む</button><button type="button" id="importCancel">やめる</button></div>
+</section>
+<p class="meta" id="editorNote">標準38問は直接書き換えず、編集版はこのブラウザに保存します。編集すると標準問題の代わりに出題され、「元に戻す」で標準に戻せます。出題から外しても学習履歴は消えません。ログインや外部送信はありません。</p>
+<div class="filters">
+<select id="filterSubject" aria-label="科目で探す"><option value="">すべての科目</option><option value="線形代数">線形代数</option><option value="微積分">微積分</option></select>
+<select id="filterTopic" aria-label="単元で探す"><option value="">すべての単元</option></select>
+<input id="filterText" type="search" placeholder="問題文で探す" aria-label="問題文で探す">
+</div>
+<p class="meta" id="editorMsg" role="status"></p>
+<div id="qlist" class="qlist"></div>
+</div>
+<div id="editorForm" hidden>
+<div class="toolbar"><button type="button" class="back" id="formBack">‹ 一覧へ</button><div id="formTitle">問題を追加</div><div></div></div>
+<div class="scaffold">
+<label for="templateSelect"><strong>補助輪: 型テンプレートから下書きを作る</strong></label>
+<select id="templateSelect"><option value="">テンプレートを選ぶ…</option></select>
+<details>
+<summary>書き方のヒント（線形代数・微積分の型）</summary>
+<ul>
+<li>1問で確かめる判断は1つに絞る。計算は紙、画面では「どの手順から入るか」を選ばせる。</li>
+<li>選択肢は正解1つ＋まぎらわしい誤答3つ。誤答は、符号・次数・分母・固有値の対応など実際に落としやすい所から作る。</li>
+<li>解説は「なぜその手順か→計算の入口」、紙で確認は答案に書く一言（例: 特性方程式を書いてから因数分解）。</li>
+<li>もっとくわしい解説は任意。長く書きたいときだけ入れると、正解後に開いて読める。</li>
+<li>単元は資料の分類に合わせる（例: 階数 / 固有値 / 対角化 / 直交対角化 / 逆行列 / 連立方程式 / 極限 / テイラー展開 / ヘッセ行列 / 重積分 / 広義積分 / 定積分の技巧）。</li>
+</ul>
+</details>
+</div>
+<form id="qform" novalidate>
+<div class="field"><label for="fSubject">科目</label><select id="fSubject"><option value="線形代数">線形代数</option><option value="微積分">微積分</option></select></div>
+<div class="field"><label for="fTopic">単元</label><input id="fTopic" list="topicList" autocomplete="off" placeholder="例: 固有値"><datalist id="topicList"></datalist></div>
+<div class="field"><label for="fQuestion">問題文</label><textarea id="fQuestion" rows="3"></textarea></div>
+<fieldset class="field">
+<legend>選択肢（4つ）と正解（1つ）</legend>
+<div class="choice-row"><input id="fChoice0" placeholder="選択肢1" aria-label="選択肢1"><label class="correct-opt"><input type="radio" name="correct" value="0"> 正解</label></div>
+<div class="choice-row"><input id="fChoice1" placeholder="選択肢2" aria-label="選択肢2"><label class="correct-opt"><input type="radio" name="correct" value="1"> 正解</label></div>
+<div class="choice-row"><input id="fChoice2" placeholder="選択肢3" aria-label="選択肢3"><label class="correct-opt"><input type="radio" name="correct" value="2"> 正解</label></div>
+<div class="choice-row"><input id="fChoice3" placeholder="選択肢4" aria-label="選択肢4"><label class="correct-opt"><input type="radio" name="correct" value="3"> 正解</label></div>
+</fieldset>
+<div class="field"><label for="fReason">解説（正誤のあとに出る）</label><textarea id="fReason" rows="2"></textarea></div>
+<div class="field"><label for="fCue">「紙で確認」の一言</label><input id="fCue"></div>
+<div class="field"><label for="fMore">もっとくわしい解説（任意・正解後に開いて読める）</label><textarea id="fMore" rows="2"></textarea></div>
+<div id="formError" class="err" role="alert" hidden></div>
+<div class="form-actions">
+<button type="button" id="previewBtn">プレビュー</button>
+<button type="submit" class="primary" id="saveBtn">保存</button>
+<button type="button" id="cancelEdit">やめる</button>
+</div>
+</form>
+<div id="previewLabel" class="preview-label" hidden>プレビュー（出題画面と同じ見た目）</div>
+<article class="card" id="previewCard" hidden>
+<div class="eyebrow" id="pvTopic"></div>
+<h2 id="pvQuestion"></h2>
+<div class="choices" id="pvChoices"></div>
+<div id="pvFeedback" class="feedback" aria-live="polite" hidden><strong id="pvJudgment" class="judgment"></strong><p id="pvReason" class="reason"></p><p id="pvCue" class="cue"></p><details id="pvMoreBox" hidden><summary>もっとくわしく</summary><p id="pvMore"></p></details></div>
+<button type="button" id="pvReset" hidden>もう一度ためす</button>
+</article>
+<p class="note" id="previewNote" hidden>選択肢をタップすると、出題時と同じ正誤・解説・紙で確認が出ます。保存前にこの見た目を確認してください。</p>
+</div>
+</section>
 </main>
-<footer>PCは 1〜4 キーでも選べます。履歴はこのブラウザ内だけ。過去問の転載ではなく、計算の入口を見抜く練習です。
+<footer>PCは 1〜4 キーでも選べます。履歴と問題の編集はこのブラウザ内だけ。過去問の転載ではなく、計算の入口を見抜く練習です。
 <div id="volatile" class="warning" hidden>この環境では履歴を保存できません。開いている間だけ使えます。</div>
 </footer>
 <script type="application/json" id="bank">[["la01","線形代数","階数","A = [[1, 2], [2, 4]] の階数は？",["0","1","2","4"],1,"第2行は第1行の2倍。独立な行は1本だけ。","同じ見方で、3行あっても独立な行の本数だけ数える。"],["la02","線形代数","核と像","3行4列の行列 A の階数が2。Ax = 0 の解空間の次元は？",["1","4","2","3"],2,"階数・退化次数の定理より、入力の次元4から階数2を引く。","行数3ではなく、未知数の個数4を起点にする。"],["la03","線形代数","固有値","A = [[3, 5], [0, −2]] の固有値の組は？",["3 と −2","3 と 5","1 と 0","5 と −2"],0,"三角行列の固有値は対角要素。det(λI−A) = (λ−3)(λ+2)。","上三角か下三角かを先に見る。"],["la04","線形代数","対角化","A = [[2, 1], [0, 2]] は実数上で対角化できる？",["対角化できる。三角行列だから","対角化できる。固有値が2個あるから","対角化できない。行列式が0だから","対角化できない。独立な固有ベクトルが1本しかないから"],3,"(A−2I)x=0 は x₂=0。固有空間は1次元で、対角化に必要な2本が揃わない。","重解なら、固有空間の次元まで調べる。"],["la05","線形代数","行列式","3×3行列 A の行列式が2。det(−A) は？",["−2","−6","2","−8"],0,"各行に−1が掛かるので det(−A) = (−1)³det(A) = −2。","定数倍のときは次数ぶん掛ける。"],["la06","線形代数","対称行列","実対称行列 A に必ず成り立つものは？",["すべての固有値が正","直交行列で対角化できる","重複固有値がない","行列式は必ず1"],1,"スペクトル定理。実対称行列は実の固有値をもち、直交規格化した固有ベクトルを基底にできる。","対称と正定値を混同しない。"],["la07","線形代数","連立方程式","Ax=b が解をもつ必要十分条件は？",["rank(A)=rank([A|b])","rank(A)=Aの列数","rank(A)=Aの行数","rank([A|b])=0"],0,"b列を追加しても階数が増えないことは、bがAの列空間に入ることと同値。","解が存在するかと、一意かは別に判定。"],["la08","線形代数","直交射影","v=(3,4) を u=(1,1) の張る直線へ直交射影すると？",["(3,4)","(7,7)","(7/2, 7/2)","(1/2, 1/2)"],2,"projᵤv=(v·u)/(u·u) u。分子7、分母2。","uは単位ベクトルではないので分母を忘れない。"],["la09","線形代数","二次形式","Q(x,y)=x²+4xy+y² の符号は？",["正定値","負定値","半正定値","不定"],3,"(1,1) で6、(1,−1) で−2。正負の両方を取るので不定。","行列にすると非対角成分は2。"],["la10","線形代数","漸化式","Aⁿ の計算で A=PDP⁻¹ と分かっているとき、何を使う？",["Aⁿ=PDⁿP⁻¹","Aⁿ=PⁿDP⁻ⁿ","Aⁿ=DPD⁻¹","Aⁿ=P⁻¹DⁿP"],0,"隣り合う因子の P⁻¹P が毎回 I になる。残るのは P、Dⁿ、P⁻¹。","積を2回だけ展開して打ち消しを確認。"],["ca01","微積分","極限","limₓ→₀ (sin x−x)/x³ は？",["0","−1/6","1/2","1"],1,"sin x=x−x³/6+O(x⁵)。xの項は打ち消し合うので3次項が残る。","分母がx³なら、分子も3次まで見る。"],["ca02","微積分","微分","x>0 で xˣ の微分は？",["x·xˣ⁻¹","xˣ log x","xˣ(1−log x)","xˣ(log x+1)"],3,"xˣ=exp(x log x) と書く。x log x の微分は log x+1。","底も指数も変数なら対数微分が早い。"],["ca03","微積分","置換積分","∫₀¹ 2x e^(x²) dx の値は？",["e−1","e","(e−1)/2","1"],0,"u=x²、du=2x dx、積分区間は0から1。∫₀¹eᵘdu=e−1。","指数の中身の微分が、外にあるか探す。"],["ca04","微積分","部分積分","∫₀¹ x eˣ dx の値は？",["e−1","e","1","0"],2,"原始関数は (x−1)eˣ。上端0から下端−1を引いて1。","xを微分する側に置くと1に落ちる。"],["ca05","微積分","広義積分","∫₁∞ x⁻ᵖ dx が収束する条件は？",["p ≥ 0","p > 1","p ≥ 1","p < 1"],1,"p≠1では上端にR^(1−p)が現れ、p>1で0に収束。p=1はlog Rで発散。","境界値p=1は別に判定する。"],["ca06","微積分","ヘッセ行列","f(x,y)=x²+4xy+y² の原点は？",["極小点","極大点","判定不能","鞍点"],3,"原点は停留点。ヘッセ行列は [[2,4],[4,2]] で行列式は−12。固有値の符号が逆なので鞍点。","2変数なら det H<0 で鞍点。"],["ca07","微積分","判定法の限界","停留点でヘッセ行列の行列式が0。2次の判定法だけで何が言える？",["極小と確定","鞍点と確定","判定できない","極大と確定"],2,"例えば x⁴+y² は原点で極小、−x⁴+y² は原点で鞍点。どちらも原点で det H=0。","高次の項や経路ごとの符号を調べる。"],["ca08","微積分","制約付き最大化","x²+y²=1 のもとで x+y の最大値は？",["√2","2","1","1/√2"],0,"コーシー・シュワルツで x+y ≤ √2。x=y=1/√2 のとき等号。","球面上の線形関数なら、勾配と同じ方向が最大。"],["ca09","微積分","重積分","半径2の円盤で ∫∫₍円盤₎ 1 dxdy を極座標で書くと？",["∫₀²π ∫₀² 1 drdθ","∫₀²π ∫₀² r drdθ","∫₀²π ∫₀² r² drdθ","∫₀π ∫₀² r drdθ"],1,"極座標の面積要素は dxdy=r drdθ。円盤全体なので θ は0～2π。","積分範囲だけでなくヤコビアンを確認。"],["ca10","微積分","方向微分","f(x,y)=x²+2y、点(1,0)、方向(3,4)の単位ベクトルについての方向微分は？",["14","7/5","2","14/5"],3,"∇f(1,0)=(2,2)、単位方向は(3/5,4/5)。内積は6/5+8/5=14/5。","方向は単位ベクトルに直してから内積。"],["la11","線形代数","連立方程式","2x+y=7、x−y=2 を満たす (x,y) は？",["(2,3)","(3,1)","(1,3)","(4,−1)"],1,"2式を足すと 3x=9。x=3 を x−y=2 に入れて y=1。","足し引きで変数を1個消す。"],["la12","線形代数","3次行列式","A=[[1,2,0],[3,1,0],[4,5,2]]。det A は？",["−10","10","−5","−6"],0,"第3列で展開すると 2(1×1−2×3)=−10。","ゼロの多い行・列で展開する。"],["la13","線形代数","固有ベクトル","A=[[4,1],[2,3]] の固有値5に対応する固有ベクトルは？",["(1,−2)","(1,−1)","(1,1)","(0,1)"],2,"(A−5I)v=0 の第1行は −x+y=0。(1,1) は第2行も満たす。","固有値を引いてから核を求める。"],["la14","線形代数","正射影","(2,0) の、(1,2) が張る直線への正射影は？",["(1,2)","(2/5,4/5)","(4/5,2/5)","(2,4)"],1,"係数は内積2を方向ベクトルの長さの二乗5で割った2/5。","方向が単位ベクトルでなければ二乗ノルムで割る。"],["la15","線形代数","逆行列","A=[[2,1],[3,2]]。A⁻¹ の右上の成分は？",["1","−3","2","−1"],3,"det A=4−3=1。2×2の逆行列は [[2,−1],[−3,2]]。","対角成分を交換し、非対角成分の符号を反転。"],["la16","線形代数","線形写像の核","T(x,y,z)=(x+y,y+z)。核の基底を1つ選べ。",["{(1,−1,1)}","{(1,1,−1)}","{(0,1,0)}","{(1,−1,−1)}"],0,"x+y=0、y+z=0 より (x,y,z)=t(1,−1,1)。","T(v)=0 を直接連立する。"],["ca11","微積分","置換積分","∫₀¹ 2x/(1+x²) dx の値は？",["1/2","1","log 2","2 log 2"],2,"u=1+x² で du=2x dx。積分は u=1→2 の 1/u なので log 2。","置換したら端点も変換する。"],["ca12","微積分","テイラー展開","limₓ→₀ (sin x−x)/x³ は？",["1/6","−1/6","0","−1/2"],1,"sin x=x−x³/6+O(x⁵) なので、x³で割ると −1/6 が残る。","打ち消された後の最初の項を見る。"],["ca13","微積分","三角領域の積分","D: 0≤y≤x≤1。∫∫ᴅ y dxdy の値は？",["1/3","1/2","1/12","1/6"],3,"先に y を0からxまで積分して x²/2。その後xを0から1まで積分して1/6。","三角領域を縦に切る。"],["ca14","微積分","2変数の最小値","f(x,y)=x²+2y²−4x+4y+7 の最小値は？",["1","−1","3","7"],0,"f=(x−2)²+2(y+1)²+1。各二乗をゼロにすると最小値1。","混合項がなければ平方完成が速い。"],["ca15","微積分","体積","y=x²、y=0、x=0、x=1 で囲まれる領域をx軸周りに回した体積は？",["π/3","π/4","π/5","π/2"],2,"断面は半径 x² の円なので、面積は πx⁴。0から1まで積分して π/5。","半径を二乗して断面積にする。"],["ca16","微積分","円盤上の重積分","単位円盤で ∬ (x²+y²) dxdy の値は？",["π","2π","π/3","π/2"],3,"極座標で被積分関数は r²、面積要素は r dr dθ。2π∫₀¹r³dr=π/2。","関数の r² と面積要素の r を区別する。"],["ca17","微積分","テイラー展開","limₓ→₀ (cos x−1+x²/2)/x⁴ は？",["−1/24","1/24","1/2","0"],1,"cos x=1−x²/2+x⁴/24+O(x⁶)。定数項と2次項が打ち消し合い、4次項が残る。","低次の項が消えるなら分母と同じ次数まで展開する。"],["la17","線形代数","クラメルの公式","x+y+z=2、2x−y+z=0、x+2y−z=3。クラメルの公式で y は？",["4/7","7/9","9/7","−9/7"],2,"係数行列の行列式は7。第2列を右辺 (2,0,3) に置き換えた行列式は9。したがって y=9/7。","紙で確認：置き換える列と、行列式の比を書く。"],["la18","線形代数","直交対角化","A=[[4,2],[2,4]]。Q の列が順に (1,−1)/√2 と (1,1)/√2 のとき、QᵀAQ は？",["diag(6,2)","diag(2,6)","diag(4,4)","diag(−2,6)"],1,"A を Q の第1列に掛けると2倍、第2列に掛けると6倍。QᵀQ=I より対角成分は列と同じ順番で2,6。","紙で確認：A(1,−1)ᵀ を実際に計算する。"],["la19","線形代数","パラメータと階数","A=[[1,0,1],[0,1,1],[1,1,t]] の階数が2になる実数 t は？",["0","1","−2","2"],3,"第3行から第1行と第2行を引くと (0,0,t−2)。上2行は独立なので、第3行がゼロとなる t=2 のときだけ階数2。","紙で確認：第3行に施す行基本変形を書く。"],["ca18","微積分","楕円上の重積分","D: x²/4+y²≤1。∬ᴅ x² dxdy の値は？",["π/2","π","2π","4π"],2,"x=2r cosθ、y=r sinθ と置くとヤコビアンは2r。積分は 8∫₀¹ r³dr × ∫₀²π cos²θdθ = 2π。","紙で確認：r と θ の範囲、ヤコビアン 2r を書く。"],["ca19","微積分","最小二乗法","点 (0,1)、(1,2)、(2,2) に直線 y=a+bx を当てはめる。縦方向の残差の二乗和を最小にする (a,b) は？",["(1,1/2)","(7/6,1/2)","(7/6,−1/2)","(1/2,7/6)"],1,"二乗和を偏微分すると 3a+3b=5、3a+5b=6。解は (7/6,1/2)。ヘッセ行列は左上成分6、行列式24で正定値。","紙で確認：a について偏微分し、最初の式を導く。"],["ca20","微積分","テイラー展開の係数","x=0 まわりの eˣ sin x のテイラー展開で、x³ の係数は？",["1/6","1/2","−1/6","1/3"],3,"eˣ=1+x+x²/2+O(x³)、sin x=x−x³/6+O(x⁵)。x³ を作る2組を足すと 1/2−1/6=1/3。","紙で確認：積から x³ になる項を2つだけ抜き出す。"]]</script>
 <script>(() => {
-  const bank = JSON.parse(document.getElementById('bank').textContent);
-  const byId = new Map(bank.map(q => [q[0], q]));
-  // Keep ca12 addressable for old sessions and mistake history.
-  const activeBank = bank.filter(q => q[0] !== 'ca12');
-  const key = 'inshi-tap-v1';
-  let persisted = true, data = {v: 1, marks: {}, run: null};
-  try {
-    const old = JSON.parse(localStorage.getItem(key));
-    if (old?.v === 1 && old.marks && typeof old.marks === 'object') data = old;
-  } catch (_) { persisted = false; }
-  if (data.run && (!Array.isArray(data.run.ids) || !Array.isArray(data.run.log) ||
-      data.run.ids.some(id => !byId.has(id)) || !Number.isInteger(data.run.i) ||
-      data.run.i < 0 || data.run.i > data.run.ids.length)) data.run = null;
+  const rawBank = JSON.parse(document.getElementById('bank').textContent);
+  const HISTORY_KEY = 'inshi-tap-v1';
+  const EDITS_KEY = 'inshi-tap-edits-v1';
+  const SUBJECTS = ['線形代数', '微積分'];
+  // Keep ca12 addressable for old sessions and mistake history. It is not in the 38 editable questions.
+  const LEGACY = new Set(['ca12']);
   const $ = id => document.getElementById(id);
   const visible = (id, yes) => { $(id).hidden = !yes; };
   const txt = (id, s) => { $(id).textContent = s; };
   const modes = {mix:'ミックス',la:'線形代数',ca:'微積分',calc:'計算問題',review:'間違い直し'};
+  const modeSubject = {la:'線形代数', ca:'微積分'};
+
+  // Standard bank stays read-only. Edits live as copies with their own ids.
+  const standard = rawBank.map(a => ({
+    id: a[0], subject: a[1], topic: a[2], question: a[3], choices: a[4].slice(),
+    answer: a[5], reason: a[6], cue: a[7], more: typeof a[8] === 'string' ? a[8] : ''
+  }));
+  const standardById = new Map(standard.map(q => [q.id, q]));
+  const standardEditable = standard.filter(q => !LEGACY.has(q.id));
+  const standardEditableIds = new Set(standardEditable.map(q => q.id));
+
+  // History keeps the same key, version and shape (v, marks, run).
+  let persisted = true, data = {v: 1, marks: {}, run: null};
+  try {
+    const old = JSON.parse(localStorage.getItem(HISTORY_KEY));
+    if (old?.v === 1 && old.marks && typeof old.marks === 'object') data = old;
+  } catch (_) { persisted = false; }
+
+  const clean = s => typeof s === 'string' ? s.trim() : '';
+  const short = (s, n = 26) => { s = String(s || ''); return s.length > n ? s.slice(0, n) + '…' : s; };
+  function normalizeQuestion(src) {
+    if (!src || typeof src !== 'object' || Array.isArray(src)) return null;
+    const q = {
+      id: clean(src.id), subject: clean(src.subject), topic: clean(src.topic), question: clean(src.question),
+      choices: Array.isArray(src.choices) ? src.choices.map(clean) : [],
+      answer: Number.isInteger(src.answer) ? src.answer : -1,
+      reason: clean(src.reason), cue: clean(src.cue), more: clean(src.more)
+    };
+    if (typeof src.base === 'string' && src.base) q.base = src.base;
+    return q;
+  }
+  function questionErrors(q) {
+    const errs = [];
+    if (!SUBJECTS.includes(q.subject)) errs.push('科目を選んでください。');
+    if (!q.topic) errs.push('単元が空欄です。');
+    if (!q.question) errs.push('問題文が空欄です。');
+    if (!Array.isArray(q.choices) || q.choices.length !== 4) errs.push('選択肢は4つ必要です。');
+    else {
+      const emptyAt = q.choices.map((c, i) => c ? 0 : i + 1).filter(Boolean);
+      if (emptyAt.length) errs.push('空欄の選択肢があります（' + emptyAt.join('・') + '番）。');
+      const seen = new Map(), dup = [];
+      q.choices.forEach((c, i) => {
+        if (!c) return;
+        if (seen.has(c)) dup.push((seen.get(c) + 1) + '番と' + (i + 1) + '番'); else seen.set(c, i);
+      });
+      if (dup.length) errs.push('選択肢が重複しています（' + dup.join('、') + '）。');
+    }
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) errs.push('正解を1つ選んでください。');
+    else if (Array.isArray(q.choices) && q.choices.length === 4 && !q.choices[q.answer]) errs.push('正解に選んだ選択肢が空欄です。');
+    if (!q.reason) errs.push('解説が空欄です。');
+    if (!q.cue) errs.push('「紙で確認」の一言が空欄です。');
+    return errs;
+  }
+  function itemFromDraft(d, id, base) {
+    const q = {
+      id, subject: d.subject, topic: d.topic, question: d.question, choices: d.choices.slice(),
+      answer: d.answer, reason: d.reason, cue: d.cue
+    };
+    if (base) q.base = base;
+    if (d.more) q.more = d.more;
+    return q;
+  }
+  const cloneItem = it => ({...it, choices: it.choices.slice()});
+  function checkEdits(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return {errors: ['問題編集データの形式が正しくありません。'], edits: null};
+    const errs = [];
+    if (obj.v !== 1 && obj.version !== 1) errs.push('対応していないバージョンです。');
+    if (!Array.isArray(obj.items)) errs.push('items が配列ではありません。');
+    if (!Array.isArray(obj.hidden)) errs.push('hidden が配列ではありません。');
+    if (errs.length) return {errors: errs, edits: null};
+    const items = [], ids = new Set(), bases = new Set();
+    obj.items.forEach((src, idx) => {
+      const label = '問題' + (idx + 1) + '件目';
+      if (!src || typeof src !== 'object' || Array.isArray(src)) { errs.push(label + ': データが読めません。'); return; }
+      if (src.base !== undefined && typeof src.base !== 'string') errs.push(label + ': 元の標準問題IDが不正です。');
+      const q = normalizeQuestion(src);
+      if (!/^u\d+$/.test(q.id)) errs.push(label + ': 問題IDが不正です（' + q.id + '）。');
+      else if (ids.has(q.id)) errs.push(label + ': 問題IDが重複しています（' + q.id + '）。');
+      else ids.add(q.id);
+      if (q.base !== undefined) {
+        if (!standardEditableIds.has(q.base)) errs.push(label + ': 元の標準問題IDが存在しません（' + q.base + '）。');
+        else if (bases.has(q.base)) errs.push(label + ': 同じ標準問題に複数の編集版があります（' + q.base + '）。');
+        else bases.add(q.base);
+      }
+      const qErrs = questionErrors(q);
+      if (qErrs.length) errs.push(label + '（' + short(q.question || q.id) + '）: ' + qErrs.join(' '));
+      else { if (!q.more) delete q.more; items.push(q); }
+    });
+    const hidden = [], hiddenSeen = new Set();
+    obj.hidden.forEach((id, idx) => {
+      const label = '出題外の指定' + (idx + 1) + '件目';
+      if (typeof id !== 'string' || !(standardEditableIds.has(id) || ids.has(id))) errs.push(label + ': 存在しない問題IDです（' + id + '）。');
+      else if (hiddenSeen.has(id)) errs.push(label + ': 同じIDが重複しています（' + id + '）。');
+      else { hiddenSeen.add(id); hidden.push(id); }
+    });
+    if (errs.length) return {errors: errs, edits: null};
+    const maxId = items.reduce((m, it) => Math.max(m, Number(it.id.slice(1)) || 0), 0);
+    const storedNext = Number.isInteger(obj.nextId) && obj.nextId > 1 ? obj.nextId : 0;
+    return {errors: [], edits: {v: 1, items, hidden, nextId: Math.max(maxId + 1, storedNext)}};
+  }
+
+  // Edits and custom questions (this browser only). Export contains only this data.
+  let edits = {v: 1, items: [], hidden: [], nextId: 1};
+  try {
+    const stored = JSON.parse(localStorage.getItem(EDITS_KEY));
+    if (stored) { const chk = checkEdits(stored); if (chk.edits) edits = chk.edits; }
+  } catch (_) {}
+
+  const legacyReview = () => standard.filter(q => LEGACY.has(q.id) && data.marks[q.id]?.review);
+  function activePool() {
+    const hidden = new Set(edits.hidden), out = [];
+    for (const q of standardEditable) {
+      const copy = edits.items.find(it => it.base === q.id);
+      const item = copy || q;
+      if (!hidden.has(item.id)) out.push(item);
+    }
+    for (const it of edits.items) if (!it.base && !hidden.has(it.id)) out.push(it);
+    return out;
+  }
+  const pending = () => activePool().filter(q => data.marks[q.id]?.review).concat(legacyReview());
+  const knownForRun = (r, id) => standardById.has(id) || edits.items.some(it => it.id === id) || Boolean(r.snap && r.snap[id]);
+  if (data.run && (!Array.isArray(data.run.ids) || !Array.isArray(data.run.log) ||
+      data.run.ids.some(id => !knownForRun(data.run, id)) || !Number.isInteger(data.run.i) ||
+      data.run.i < 0 || data.run.i > data.run.ids.length)) data.run = null;
+  const runQuestion = (r, i) => {
+    const id = r.ids[i];
+    if (r.snap && r.snap[id]) return r.snap[id];
+    return standardById.get(id) || edits.items.find(it => it.id === id) || null;
+  };
+  const snapshotOf = q => ({id: q.id, subject: q.subject, topic: q.topic, question: q.question, choices: q.choices.slice(), answer: q.answer, reason: q.reason, cue: q.cue, more: q.more || ''});
   const resultAt = (r, i) => r.log.find(x => x.i === i);
   function shuffle(a) {
     const out = a.slice();
-    for (let i=out.length-1;i>0;i--) {
-      const j=Math.floor(Math.random()*(i+1));
-      [out[i],out[j]]=[out[j],out[i]];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
     }
     return out;
   }
   function sync() {
-    try { localStorage.setItem(key, JSON.stringify(data)); }
-    catch (_) { persisted=false; }
-    visible('volatile',!persisted);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(data)); }
+    catch (_) { persisted = false; }
+    visible('volatile', !persisted);
   }
-  const pending = () => bank.filter(q => data.marks[q[0]]?.review);
+  function commitEdits(next) {
+    try { localStorage.setItem(EDITS_KEY, JSON.stringify(next)); edits = next; return true; }
+    catch (_) { return false; }
+  }
   function count() {
-    txt('bankCount', activeBank.length);
-    const total=Object.values(data.marks).reduce((a,m) => a+(m.n||0),0);
-    txt('reviewCount', pending().length+'問');
-    txt('history',total ? 'これまで '+total+'問に回答  ·  要復習 '+pending().length+'問' : '回答履歴はまだありません');
-    $('reviewBtn').disabled=!pending().length;
+    const total = Object.values(data.marks).reduce((a, m) => a + (m.n || 0), 0);
+    const due = pending();
+    txt('bankCount', activePool().length);
+    txt('reviewCount', due.length + '問');
+    txt('history', total ? 'これまで ' + total + '問に回答  ·  要復習 ' + due.length + '問' : '回答履歴はまだありません');
+    $('reviewBtn').disabled = !due.length;
     visible('continueBtn', Boolean(data.run && data.run.i < data.run.ids.length));
   }
+  function isCalc(q) {
+    const m = /^(la|ca)(\d+)$/.exec(q.base || q.id);
+    return Boolean(m) && Number(m[2]) >= 11;
+  }
   function balanced() {
-    const due = shuffle(activeBank.filter(q => data.marks[q[0]]?.review));
+    const pool = activePool();
+    const due = shuffle(pool.filter(q => data.marks[q.id]?.review));
     const picks = due.slice(0, 2);
     const dueSet = new Set(due);
-    for (const subject of [modes.la, modes.ca]) {
-      const fresh = shuffle(activeBank.filter(q => q[1] === subject && !dueSet.has(q)));
-      const backfill = due.filter(q => q[1] === subject && !picks.includes(q));
-      const quota = 3 - picks.filter(q => q[1] === subject).length;
+    for (const subject of SUBJECTS) {
+      const fresh = shuffle(pool.filter(q => q.subject === subject && !dueSet.has(q)));
+      const backfill = due.filter(q => q.subject === subject && !picks.includes(q));
+      const quota = 3 - picks.filter(q => q.subject === subject).length;
       picks.push(...fresh.concat(backfill).slice(0, quota));
     }
     return shuffle(picks);
   }
   function start(mode) {
-    const seen = new Set();
-    const picked = mode==='review'? shuffle(pending()).filter(q => {
-      if (seen.has(q[3])) return false;
-      seen.add(q[3]);
-      return true;
-    }).slice(0,6) :
-      mode==='mix'? balanced() : mode==='calc'? shuffle(['線形代数','微積分'].flatMap(subject => shuffle(activeBank.filter(q => q[1]===subject && Number(q[0].slice(2)) >= 11)).slice(0,3))) : shuffle(activeBank.filter(q => q[1]===modes[mode])).slice(0,6);
+    const pool = activePool();
+    let picked;
+    if (mode === 'review') {
+      const seen = new Set();
+      picked = shuffle(pending()).filter(q => {
+        if (seen.has(q.question)) return false;
+        seen.add(q.question);
+        return true;
+      }).slice(0, 6);
+    } else if (mode === 'mix') picked = balanced();
+    else if (mode === 'calc') picked = shuffle(SUBJECTS.flatMap(subject => shuffle(pool.filter(q => q.subject === subject && isCalc(q))).slice(0, 3)));
+    else picked = shuffle(pool.filter(q => q.subject === modeSubject[mode])).slice(0, 6);
     if (!picked.length) return;
-    data.run={mode,ids:picked.map(q=>q[0]),orders:picked.map(()=>shuffle([0,1,2,3])),i:0,log:[]};
+    const snap = {};
+    picked.forEach(q => { snap[q.id] = snapshotOf(q); });
+    data.run = {mode, ids: picked.map(q => q.id), orders: picked.map(() => shuffle([0, 1, 2, 3])), i: 0, log: [], snap};
     sync(); show();
   }
   function home() {
-    visible('menu',true); visible('play',false); visible('done',false); count();
+    visible('menu', true); visible('play', false); visible('done', false); visible('editor', false);
+    count();
   }
   function choose(x) {
-    const r=data.run;
-    if (!r || r.i>=r.ids.length || resultAt(r,r.i)) return;
-    const q=byId.get(r.ids[r.i]);
-    const correct=x===q[5];
-    const mark=data.marks[q[0]] ||= {n:0,review:false,streak:0};
+    const r = data.run;
+    if (!r || r.i >= r.ids.length || resultAt(r, r.i)) return;
+    const q = runQuestion(r, r.i);
+    if (!q) return;
+    const correct = x === q.answer;
+    const mark = data.marks[q.id] ||= {n: 0, review: false, streak: 0};
     mark.n++;
     if (!correct) { mark.review = true; mark.streak = 0; }
     else if (mark.review) {
       mark.streak++;
-      if(mark.streak>=2) mark.review=false;
+      if (mark.streak >= 2) mark.review = false;
     }
-    r.log.push({i:r.i,x,correct});
+    r.log.push({i: r.i, x, correct});
     sync(); show();
     $('next').focus();
   }
   function show() {
-    const r=data.run;
+    const r = data.run;
     if (!r) return home();
-    if (r.i>=r.ids.length) return done();
-    const q=byId.get(r.ids[r.i]), result=resultAt(r,r.i);
-    visible('menu',false); visible('play',true); visible('done',false);
+    if (r.i >= r.ids.length) return done();
+    const q = runQuestion(r, r.i), result = resultAt(r, r.i);
+    if (!q) { data.run = null; return home(); }
+    visible('menu', false); visible('play', true); visible('done', false); visible('editor', false);
     txt('mode', modes[r.mode]);
-    txt('position', (r.i+1)+' / '+r.ids.length);
-    $('progress').style.width=(100*(r.i+1)/r.ids.length)+'%';
-    txt('topic',q[1]+' · '+q[2]);
-    txt('question',q[3]);
-    const choiceBox=$('choices');
+    txt('position', (r.i + 1) + ' / ' + r.ids.length);
+    $('progress').style.width = (100 * (r.i + 1) / r.ids.length) + '%';
+    txt('topic', q.subject + ' · ' + q.topic);
+    txt('question', q.question);
+    const choiceBox = $('choices');
     choiceBox.replaceChildren();
-    const order=r.orders?.[r.i] || [0,1,2,3];
-    order.forEach((o,i) => {
-      const b=document.createElement('button'), k=document.createElement('span'), t=document.createElement('span');
-      b.type='button'; b.className='answer'; k.className='key'; k.textContent=String(i+1);
-      t.textContent=q[4][o]; b.append(k,t);
-      b.addEventListener('click',()=>choose(o));
-      if(result){b.disabled=true; if(o===q[5]) b.classList.add('correct'); else if(o===result.x) b.classList.add('wrong');}
+    const order = r.orders?.[r.i] || [0, 1, 2, 3];
+    order.forEach((o, i) => {
+      const b = document.createElement('button'), k = document.createElement('span'), t = document.createElement('span');
+      b.type = 'button'; b.className = 'answer'; k.className = 'key'; k.textContent = String(i + 1);
+      t.textContent = q.choices[o]; b.append(k, t);
+      b.addEventListener('click', () => choose(o));
+      if (result) { b.disabled = true; if (o === q.answer) b.classList.add('correct'); else if (o === result.x) b.classList.add('wrong'); }
       choiceBox.append(b);
     });
-    visible('feedback',Boolean(result)); visible('next',Boolean(result));
-    if(result) {
-      $('feedback').className=result.correct?'good':'bad';
-      txt('judgment',result.correct?'正解':'不正解');
-      txt('reason',q[6]); txt('cue',q[7]);
-      txt('next',r.i+1<r.ids.length?'次の問題 →':'結果を見る →');
+    visible('feedback', Boolean(result)); visible('next', Boolean(result));
+    visible('moreBox', Boolean(result && q.more));
+    if (result) {
+      $('feedback').className = result.correct ? 'feedback good' : 'feedback bad';
+      txt('judgment', result.correct ? '正解' : '不正解');
+      txt('reason', q.reason); txt('cue', q.cue);
+      if (q.more) { txt('more', q.more); $('moreBox').open = false; }
+      txt('next', r.i + 1 < r.ids.length ? '次の問題 →' : '結果を見る →');
     }
   }
   function done() {
-    const r=data.run;
-    visible('menu',false);visible('play',false);visible('done',true);
-    txt('score',r.log.filter(x=>x.correct).length+' / '+r.ids.length);
-    txt('doneNote',pending().length ? '復習待ち '+pending().length+'問。2回続けて正解すると復習リストから外れます。' : 'いま復習待ちの問題はありません。');
-    $('reviewAgain').disabled=!pending().length;
+    const r = data.run;
+    visible('menu', false); visible('play', false); visible('done', true); visible('editor', false);
+    txt('score', r.log.filter(x => x.correct).length + ' / ' + r.ids.length);
+    txt('doneNote', pending().length ? '復習待ち ' + pending().length + '問。2回続けて正解すると復習リストから外れます。' : 'いま復習待ちの問題はありません。');
+    $('reviewAgain').disabled = !pending().length;
   }
-  function next(){
-    const r=data.run;
-    if(!r || !resultAt(r,r.i)) return;
-    r.i++;sync();show();
-    if(r.i<r.ids.length) $('question').focus();
+  function next() {
+    const r = data.run;
+    if (!r || !resultAt(r, r.i)) return;
+    r.i++; sync(); show();
+    if (r.i < r.ids.length) $('question').focus();
   }
-  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.mode)));
-  document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',home));
-  $('next').addEventListener('click',next); $('continueBtn').addEventListener('click',show);
-  document.addEventListener('keydown',e=>{
-    if($('play').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
-    if(/^[1-4]$/.test(e.key) && !resultAt(data.run,data.run.i)) {
-      e.preventDefault();const order=data.run.orders?.[data.run.i]||[0,1,2,3];choose(order[Number(e.key)-1]);
+
+  // ---------- 問題を編集 ----------
+  const templates = [
+    {name: '固有値（2次行列）', subject: '線形代数', topic: '固有値',
+      question: 'A = [[4, 1], [2, 3]] の固有値の組は？', choices: ['2 と 5', '1 と 10', '3 と 4', '−2 と 5'], answer: 0,
+      reason: '対角和は 4+3=7、行列式は 4×3−1×2=10。特性方程式 λ²−7λ+10=0 を解いて 2 と 5。',
+      cue: '特性方程式 det(A−λI)=0 を書いてから因数分解する。'},
+    {name: '対角化と固有ベクトルの対応', subject: '線形代数', topic: '対角化',
+      question: 'A = [[2, 1], [1, 2]] を、固有ベクトル (1, −1) を1列目に置く P で対角化する。D の (1,1) 成分は？', choices: ['1', '2', '3', '−1'], answer: 0,
+      reason: 'A(1,−1)ᵀ = (1,−1)ᵀ なので (1,−1) は固有値1の固有ベクトル。P の1列目に対応する D の (1,1) 成分は1。',
+      cue: 'P の列の順番と D の対角成分の順番をそろえ、Av=λv で対応を確かめる。'},
+    {name: '階数（行の独立性）', subject: '線形代数', topic: '階数',
+      question: 'A = [[1, 2, 3], [2, 4, 6], [0, 1, 0]] の階数は？', choices: ['0', '1', '2', '3'], answer: 2,
+      reason: '第2行は第1行の2倍。第1行 (1,2,3) と第3行 (0,1,0) は1次独立なので、階数は2。',
+      cue: '行基本変形で0でない行が何本残るか数える。'},
+    {name: '実対称行列の固有値', subject: '線形代数', topic: '直交対角化',
+      question: '実対称行列 A = [[3, 1], [1, 3]] の固有値を小さい順に並べると？', choices: ['2 と 4', '1 と 8', '3 と 3', '−2 と 4'], answer: 0,
+      reason: '特性方程式は (3−λ)²−1=0 より λ=2, 4。実対称行列なので固有値は実数で、直交行列で対角化できる。',
+      cue: '実対称行列は固有値が実数。特性方程式を書いて解く。'},
+    {name: '円板上の重積分（対称性）', subject: '微積分', topic: '重積分',
+      question: '単位円板 D: x²+y²≤1 上で ∬ x² dxdy の値は？', choices: ['π/4', 'π/2', 'π', 'π/8'], answer: 0,
+      reason: '対称性より ∬ x² = ∬ y²。∬ (x²+y²) = ∫₀²π dθ ∫₀¹ r³ dr = π/2。よって ∬ x² = π/4。',
+      cue: '極座標で x²+y²=r²、面積要素は r dr dθ。対称性で半分にする。'},
+    {name: 'ガウス積分の導出', subject: '微積分', topic: '広義積分',
+      question: 'I = ∫₀^∞ e^(−x²) dx の値は？', choices: ['√π', '√π/2', 'π/2', '1'], answer: 1,
+      reason: 'I² = ∬ e^(−x²−y²) dxdy（第1象限）= ∫₀^(π/2) dθ ∫₀^∞ e^(−r²) r dr = π/4。I>0 より I=√π/2。',
+      cue: 'I² を作って極座標に変える。全実数範囲なら √π。'},
+    {name: 'ヘッセ行列で鞍点判定', subject: '微積分', topic: 'ヘッセ行列',
+      question: 'f(x,y)=x²−y² の原点は？', choices: ['極小点', '極大点', '鞍点', '判定不能'], answer: 2,
+      reason: '∇f=(2x,−2y) より原点は停留点。ヘッセ行列は diag(2,−2) で det H=−4<0。x² は増え、−y² は減るので鞍点。',
+      cue: '停留点を出してから、ヘッセ行列の行列式と f_xx の符号を見る。'},
+    {name: 'マクローリン展開の係数', subject: '微積分', topic: 'テイラー展開',
+      question: 'eˣ を x=0 まわりで展開したとき、x² の係数は？', choices: ['1/2', '1', '1/6', '2'], answer: 0,
+      reason: 'eˣ = 1 + x + x²/2! + x³/3! + … なので、x² の係数は 1/2。',
+      cue: 'n次の項は f⁽ⁿ⁾(0)/n! で作る。'},
+    {name: 'キングプロパティ（区間反転）', subject: '微積分', topic: '定積分の技巧',
+      question: '∫₀^(π/2) sin x/(sin x+cos x) dx の値は？', choices: ['π/4', 'π/2', '1', 'π'], answer: 0,
+      reason: 'x→π/2−x の置換で I = ∫₀^(π/2) cos x/(sin x+cos x) dx。2I = ∫₀^(π/2) 1 dx = π/2 なので I=π/4。',
+      cue: 'x→(a+b−x) で分母がそろい、足すと1になる形を探す。'},
+    {name: '行列式のスカラー倍', subject: '線形代数', topic: '行列式',
+      question: '3次正方行列 A の行列式が 3 のとき、det(2A) は？', choices: ['6', '24', '8', '12'], answer: 1,
+      reason: 'n次正方行列では det(cA)=cⁿ det A。3次なので 2³×3=24。',
+      cue: '定数倍は次数ぶん掛ける。各行に c が掛かると考える。'}
+  ];
+  let editorMsg = '';
+  let formMode = null;
+  let previewDraft = null;
+  let previewResult = null;
+  let pendingImport = null;
+
+  function setFormError(errs) {
+    const box = $('formError');
+    if (!errs || !errs.length) { box.hidden = true; box.replaceChildren(); return; }
+    box.replaceChildren();
+    const b = document.createElement('strong'); b.textContent = '入力に問題があります';
+    const ul = document.createElement('ul');
+    errs.forEach(e => { const li = document.createElement('li'); li.textContent = e; ul.append(li); });
+    box.append(b, ul);
+    box.hidden = false;
+  }
+  function fillForm(q) {
+    $('fSubject').value = q && SUBJECTS.includes(q.subject) ? q.subject : SUBJECTS[0];
+    $('fTopic').value = q ? q.topic : '';
+    $('fQuestion').value = q ? q.question : '';
+    for (let i = 0; i < 4; i++) $('fChoice' + i).value = q && q.choices ? (q.choices[i] || '') : '';
+    document.querySelectorAll('input[name="correct"]').forEach(r => { r.checked = Boolean(q) && Number(r.value) === q.answer; });
+    $('fReason').value = q ? q.reason : '';
+    $('fCue').value = q ? q.cue : '';
+    $('fMore').value = q ? (q.more || '') : '';
+    $('templateSelect').value = '';
+  }
+  function readForm() {
+    const checked = document.querySelector('input[name="correct"]:checked');
+    return {
+      subject: $('fSubject').value, topic: $('fTopic').value.trim(), question: $('fQuestion').value.trim(),
+      choices: [0, 1, 2, 3].map(i => $('fChoice' + i).value.trim()),
+      answer: checked ? Number(checked.value) : -1,
+      reason: $('fReason').value.trim(), cue: $('fCue').value.trim(), more: $('fMore').value.trim()
+    };
+  }
+  function resetPreview() {
+    previewDraft = null; previewResult = null;
+    visible('previewLabel', false); visible('previewCard', false); visible('previewNote', false);
+    $('previewBtn').textContent = 'プレビュー';
+  }
+  function renderPreview() {
+    const q = previewDraft;
+    if (!q) return;
+    txt('pvTopic', q.subject + ' · ' + q.topic);
+    txt('pvQuestion', q.question);
+    const box = $('pvChoices'); box.replaceChildren();
+    for (let o = 0; o < 4; o++) {
+      const b = document.createElement('button'), k = document.createElement('span'), t = document.createElement('span');
+      b.type = 'button'; b.className = 'answer'; k.className = 'key'; k.textContent = String(o + 1);
+      t.textContent = q.choices[o]; b.append(k, t);
+      b.addEventListener('click', () => { previewResult = o; renderPreview(); });
+      if (previewResult !== null) {
+        b.disabled = true;
+        if (o === q.answer) b.classList.add('correct'); else if (o === previewResult) b.classList.add('wrong');
+      }
+      box.append(b);
+    }
+    const has = previewResult !== null;
+    visible('pvFeedback', has); visible('pvMoreBox', has && Boolean(q.more)); visible('pvReset', has);
+    if (has) {
+      const ok = previewResult === q.answer;
+      $('pvFeedback').className = ok ? 'feedback good' : 'feedback bad';
+      txt('pvJudgment', ok ? '正解' : '不正解');
+      txt('pvReason', q.reason); txt('pvCue', q.cue);
+      if (q.more) { txt('pvMore', q.more); $('pvMoreBox').open = false; }
+    }
+  }
+  function showPreview() {
+    const draft = readForm();
+    const errs = questionErrors(draft);
+    setFormError(errs);
+    if (errs.length) { resetPreview(); return; }
+    previewDraft = draft; previewResult = null;
+    renderPreview();
+    visible('previewLabel', true); visible('previewCard', true); visible('previewNote', true);
+    $('previewBtn').textContent = 'プレビューを更新';
+    $('previewLabel').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+  function openForm(mode) {
+    editorMsg = '';
+    formMode = mode;
+    resetPreview(); setFormError([]);
+    $('formTitle').textContent =
+      mode.kind === 'new' ? '問題を追加' :
+      mode.kind === 'duplicate' ? '複製して追加' :
+      mode.kind === 'edit-standard' ? '標準問題 ' + mode.source.id + ' を編集（保存すると編集版を作成）' :
+      (mode.source.base ? '編集版を編集' : '自作問題を編集');
+    fillForm(mode.kind === 'new' ? null : mode.source);
+    visible('editorList', false); visible('editorForm', true); visible('importPanel', false);
+    window.scrollTo(0, 0);
+  }
+  function discardForm() {
+    const d = readForm();
+    const dirty = d.topic || d.question || d.choices.some(Boolean) || d.reason || d.cue || d.more || d.answer >= 0;
+    if (dirty && !window.confirm('入力中の内容を破棄して一覧に戻りますか？')) return;
+    closeForm();
+  }
+  function closeForm() {
+    formMode = null;
+    resetPreview(); setFormError([]);
+    visible('editorForm', false); visible('editorList', true); visible('importPanel', false);
+    refreshEditor();
+  }
+  function editorRows() {
+    const hidden = new Set(edits.hidden), rows = [];
+    for (const s of standardEditable) {
+      const copy = edits.items.find(it => it.base === s.id);
+      if (copy) rows.push({kind: 'edited', q: copy, base: s.id, hidden: hidden.has(copy.id)});
+      else rows.push({kind: 'standard', q: s, hidden: hidden.has(s.id)});
+    }
+    for (const it of edits.items) if (!it.base) rows.push({kind: 'custom', q: it, hidden: hidden.has(it.id)});
+    return rows;
+  }
+  function renderRow(r) {
+    const row = document.createElement('div');
+    row.className = 'qrow' + (r.hidden ? ' off' : '');
+    const meta = document.createElement('div'); meta.className = 'qmeta';
+    const tag = document.createElement('span');
+    tag.className = 'tag' + (r.kind === 'edited' ? ' edited' : r.kind === 'custom' ? ' custom' : '');
+    tag.textContent = r.kind === 'edited' ? '編集版' : r.kind === 'custom' ? '自作' : '標準';
+    const info = document.createElement('span');
+    info.textContent = r.q.subject + ' · ' + r.q.topic + (r.base ? ' · 元: ' + r.base : '');
+    meta.append(tag, info);
+    if (r.hidden) { const off = document.createElement('span'); off.className = 'tag off'; off.textContent = '出題外（履歴は残る）'; meta.append(off); }
+    const text = document.createElement('p'); text.className = 'qtext'; text.textContent = r.q.question;
+    const actions = document.createElement('div'); actions.className = 'qactions';
+    const add = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', fn); actions.append(b); };
+    add('編集', () => { if (r.kind === 'standard') openForm({kind: 'edit-standard', source: r.q}); else openForm({kind: 'edit-custom', source: r.q, itemId: r.q.id}); });
+    add('複製', () => openForm({kind: 'duplicate', source: r.q}));
+    add(r.hidden ? '出題に戻す' : '出題から外す', () => toggleHidden(r));
+    if (r.kind === 'edited') add('元に戻す', () => revertEdit(r));
+    if (r.kind === 'custom') add('削除', () => deleteCustom(r));
+    row.append(meta, text, actions);
+    return row;
+  }
+  function refreshEditor() {
+    const rows = editorRows();
+    const active = new Set(activePool().map(q => q.id));
+    const activeCount = rows.filter(r => active.has(r.q.id)).length;
+    txt('editorSummary', '全 ' + rows.length + '問（出題中 ' + activeCount + '問 / 出題外 ' + (rows.length - activeCount) + '問）· 標準38問は元のまま保持');
+    txt('editorMsg', editorMsg);
+    const topics = [...new Set(rows.map(r => r.q.topic))].sort((a, b) => a.localeCompare(b, 'ja'));
+    const topicSel = $('filterTopic'), cur = topicSel.value;
+    topicSel.replaceChildren(new Option('すべての単元', ''));
+    topics.forEach(t => topicSel.append(new Option(t, t)));
+    topicSel.value = topics.includes(cur) ? cur : '';
+    const dl = $('topicList'); dl.replaceChildren();
+    [...new Set([...topics, ...templates.map(t => t.topic)])].sort((a, b) => a.localeCompare(b, 'ja')).forEach(t => { const o = document.createElement('option'); o.value = t; dl.append(o); });
+    const fs = $('filterSubject').value, ft = topicSel.value, fq = $('filterText').value.trim().toLowerCase();
+    const shown = rows.filter(r => (!fs || r.q.subject === fs) && (!ft || r.q.topic === ft) && (!fq || (r.q.question + ' ' + r.q.topic).toLowerCase().includes(fq)));
+    const list = $('qlist'); list.replaceChildren();
+    if (!shown.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = '条件に合う問題がありません。'; list.append(e); }
+    else shown.forEach(r => list.append(renderRow(r)));
+  }
+  function openEditor() {
+    editorMsg = ''; formMode = null; pendingImport = null;
+    resetPreview(); setFormError([]);
+    visible('menu', false); visible('play', false); visible('done', false); visible('editor', true);
+    visible('editorForm', false); visible('editorList', true); visible('importPanel', false);
+    refreshEditor();
+    window.scrollTo(0, 0);
+  }
+  function toggleHidden(r) {
+    const next = {v: 1, items: edits.items.map(cloneItem), hidden: edits.hidden.slice(), nextId: edits.nextId};
+    const i = next.hidden.indexOf(r.q.id);
+    if (i >= 0) next.hidden.splice(i, 1); else next.hidden.push(r.q.id);
+    if (!commitEdits(next)) { editorMsg = 'このブラウザに保存できませんでした。'; refreshEditor(); return; }
+    editorMsg = r.hidden ? '出題に戻しました。学習履歴はそのままです。' : '出題から外しました。学習履歴はそのまま残ります。';
+    refreshEditor();
+  }
+  function revertEdit(r) {
+    if (!window.confirm('編集版を削除して、標準の ' + r.base + ' に戻しますか？（学習履歴は消えません）')) return;
+    const next = {v: 1, items: edits.items.filter(it => it.id !== r.q.id).map(cloneItem), hidden: edits.hidden.filter(id => id !== r.q.id), nextId: edits.nextId};
+    if (!commitEdits(next)) { editorMsg = 'このブラウザに保存できませんでした。'; refreshEditor(); return; }
+    editorMsg = '標準 ' + r.base + ' に戻しました。学習履歴はそのままです。';
+    refreshEditor();
+  }
+  function deleteCustom(r) {
+    if (!window.confirm('自作問題「' + short(r.q.question) + '」を削除しますか？（学習履歴は消えません）')) return;
+    const next = {v: 1, items: edits.items.filter(it => it.id !== r.q.id).map(cloneItem), hidden: edits.hidden.filter(id => id !== r.q.id), nextId: edits.nextId};
+    if (!commitEdits(next)) { editorMsg = 'このブラウザに保存できませんでした。'; refreshEditor(); return; }
+    editorMsg = '自作問題を削除しました。学習履歴はそのままです。';
+    refreshEditor();
+  }
+  function allocId(target) {
+    let n = Math.max(1, target.nextId || 1);
+    const used = new Set(target.items.map(it => it.id));
+    let id;
+    do { id = 'u' + n++; } while (used.has(id) || standardById.has(id));
+    target.nextId = n;
+    return id;
+  }
+  function saveForm() {
+    const draft = readForm();
+    const errs = questionErrors(draft);
+    setFormError(errs);
+    if (errs.length) { resetPreview(); return; }
+    const next = {v: 1, items: edits.items.map(cloneItem), hidden: edits.hidden.slice(), nextId: edits.nextId};
+    const m = formMode || {kind: 'new'};
+    let savedId, base = null;
+    if (m.kind === 'edit-custom') {
+      const i = next.items.findIndex(it => it.id === m.itemId);
+      if (i < 0) { setFormError(['対象の問題が見つかりませんでした。一覧に戻ってください。']); return; }
+      base = next.items[i].base || null;
+      next.items[i] = itemFromDraft(draft, m.itemId, base);
+      savedId = m.itemId;
+    } else {
+      savedId = allocId(next);
+      if (m.kind === 'edit-standard') base = m.source.id;
+      next.items.push(itemFromDraft(draft, savedId, base));
+      if (base && next.hidden.includes(base)) next.hidden.push(savedId);
+    }
+    if (!commitEdits(next)) { setFormError(['このブラウザに保存できませんでした（保存領域が使えないか、容量が足りません）。']); return; }
+    editorMsg = m.kind === 'edit-standard'
+      ? '保存しました。標準 ' + base + ' の代わりに編集版（' + savedId + '）を出題します。新しいセットから反映されます。'
+      : m.kind === 'edit-custom'
+        ? '保存しました（' + savedId + '）。新しいセットから反映されます。'
+        : '保存しました（' + savedId + '）。新しいセットから出題できます。';
+    closeForm();
+  }
+  function exportEdits() {
+    const payload = {
+      app: 'inshi-tap', kind: 'inshi-tap-edits', version: 1, exportedAt: new Date().toISOString(),
+      items: edits.items.map(cloneItem), hidden: edits.hidden.slice()
+    };
+    payload.items.forEach(it => { if (!it.more) delete it.more; });
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    a.href = url; a.download = 'inshi-tap-edits-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.json';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    editorMsg = '問題の編集データをJSONで書き出しました（' + edits.items.length + '件・出題外 ' + edits.hidden.length + '件）。学習履歴は含みません。';
+    refreshEditor();
+  }
+  function failImport(title, errs) {
+    $('importSummary').textContent = title;
+    $('importChanges').replaceChildren();
+    const box = $('importErrors'); box.replaceChildren();
+    const ul = document.createElement('ul');
+    errs.forEach(e => { const li = document.createElement('li'); li.textContent = e; ul.append(li); });
+    box.append(ul); box.hidden = false;
+    $('importApply').hidden = true;
+    visible('importPanel', true);
+  }
+  function importFile(file) {
+    pendingImport = null;
+    if (!file) return;
+    if (file.size > 1024 * 1024) return failImport('取り込めませんでした', ['ファイルが大きすぎます（1MBまで）。']);
+    file.text().then(text => {
+      let obj;
+      try { obj = JSON.parse(text); } catch (_) { return failImport('取り込めませんでした', ['JSONとして読み取れません。']); }
+      const top = [];
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) top.push('JSONの形式が正しくありません。');
+      else {
+        if (obj.app !== 'inshi-tap' || obj.kind !== 'inshi-tap-edits') top.push('inshi-tap の問題編集データ（kind: inshi-tap-edits）ではありません。');
+        if (obj.version !== 1) top.push('対応していないバージョンです（version: ' + obj.version + '）。');
+      }
+      if (top.length) return failImport('取り込めませんでした', top);
+      const chk = checkEdits(obj);
+      if (chk.errors.length) return failImport('取り込めませんでした（内容に問題があります）', chk.errors.slice(0, 20));
+      pendingImport = chk.edits;
+      showImportReview(file.name, chk.edits);
+    }).catch(() => failImport('取り込めませんでした', ['ファイルを読み取れませんでした。']));
+  }
+  function describeId(id, source) {
+    const it = source.items.find(x => x.id === id);
+    if (it) return '（' + it.subject + '・' + it.topic + '）';
+    const s = standardEditableIds.has(id) ? standardById.get(id) : null;
+    return s ? '（標準 ' + s.subject + '・' + s.topic + '）' : '';
+  }
+  function sameItem(a, b) {
+    return a.id === b.id && (a.base || '') === (b.base || '') && a.subject === b.subject && a.topic === b.topic &&
+      a.question === b.question && a.answer === b.answer && a.reason === b.reason && a.cue === b.cue &&
+      (a.more || '') === (b.more || '') && a.choices.length === b.choices.length && a.choices.every((c, i) => c === b.choices[i]);
+  }
+  function showImportReview(name, incoming) {
+    const localItems = new Map(edits.items.map(it => [it.id, it]));
+    const incomingItems = new Map(incoming.items.map(it => [it.id, it]));
+    const added = [], updated = [], removed = [], same = [];
+    incoming.items.forEach(it => {
+      if (!localItems.has(it.id)) added.push(it);
+      else if (sameItem(localItems.get(it.id), it)) same.push(it);
+      else updated.push(it);
+    });
+    edits.items.forEach(it => { if (!incomingItems.has(it.id)) removed.push(it); });
+    const localHidden = new Set(edits.hidden), incomingHidden = new Set(incoming.hidden);
+    const offAdded = incoming.hidden.filter(id => !localHidden.has(id));
+    const offRemoved = edits.hidden.filter(id => !incomingHidden.has(id));
+    const label = it => '[' + it.id + '] ' + it.subject + '・' + it.topic + '「' + short(it.question) + '」';
+    const changes = [];
+    added.forEach(it => changes.push('＋ 追加: ' + label(it)));
+    updated.forEach(it => changes.push('～ 更新: ' + label(it)));
+    removed.forEach(it => changes.push('－ 削除: ' + label(it)));
+    offAdded.forEach(id => changes.push('＋ 出題外に追加: ' + id + describeId(id, incoming)));
+    offRemoved.forEach(id => changes.push('－ 出題外を解除: ' + id + describeId(id, edits)));
+    txt('importSummary', '取り込むファイル: ' + name + ' ／ 自作・編集版 ' + incoming.items.length + '件（追加 ' + added.length + '・更新 ' + updated.length + '・変更なし ' + same.length + '・削除 ' + removed.length + '）／ 出題外 ' + incoming.hidden.length + '件（追加 ' + offAdded.length + '・解除 ' + offRemoved.length + '）。学習履歴は含まず、今の履歴は変わりません。');
+    const ul = $('importChanges'); ul.replaceChildren();
+    if (!changes.length) { const li = document.createElement('li'); li.textContent = '現在の編集内容とまったく同じです。'; ul.append(li); }
+    else {
+      changes.slice(0, 60).forEach(c => { const li = document.createElement('li'); li.textContent = c; ul.append(li); });
+      if (changes.length > 60) { const li = document.createElement('li'); li.textContent = '…ほか ' + (changes.length - 60) + '件'; ul.append(li); }
+    }
+    const box = $('importErrors'); box.hidden = true; box.replaceChildren();
+    $('importApply').hidden = false;
+    visible('importPanel', true);
+  }
+  function applyImport() {
+    if (!pendingImport) return;
+    const incoming = pendingImport;
+    // Keep new ids moving forward so a removed question's history never lands on a new one.
+    incoming.nextId = Math.max(incoming.nextId || 1, edits.nextId || 1);
+    if (!commitEdits(incoming)) {
+      const box = $('importErrors'); box.replaceChildren();
+      const p = document.createElement('p'); p.textContent = 'このブラウザに保存できませんでした（保存領域が使えないか、容量が足りません）。'; box.append(p); box.hidden = false;
+      return;
+    }
+    pendingImport = null; visible('importPanel', false); $('importFile').value = '';
+    editorMsg = '編集データを取り込みました（' + incoming.items.length + '件・出題外 ' + incoming.hidden.length + '件）。新しいセットから反映されます。';
+    refreshEditor();
+  }
+  function populateTemplates() {
+    const sel = $('templateSelect');
+    sel.replaceChildren(new Option('テンプレートを選ぶ…', ''));
+    templates.forEach((t, i) => sel.append(new Option(t.subject + ' / ' + t.topic + ' — ' + t.name, String(i))));
+  }
+  function applyTemplate(idx) {
+    const t = templates[Number(idx)];
+    if (!t) return;
+    const d = readForm();
+    const hasContent = d.topic || d.question || d.choices.some(Boolean) || d.reason || d.cue || d.more;
+    if (hasContent && !window.confirm('入力中の内容をテンプレートで置き換えますか？')) { $('templateSelect').value = ''; return; }
+    fillForm(t);
+    $('templateSelect').value = String(idx);
+    resetPreview(); setFormError([]);
+  }
+
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => start(b.dataset.mode)));
+  document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', home));
+  $('next').addEventListener('click', next);
+  $('continueBtn').addEventListener('click', show);
+  $('editBtn').addEventListener('click', openEditor);
+  $('addQuestion').addEventListener('click', () => openForm({kind: 'new'}));
+  $('exportBtn').addEventListener('click', exportEdits);
+  $('importBtn').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', e => importFile(e.target.files[0]));
+  $('importApply').addEventListener('click', applyImport);
+  $('importCancel').addEventListener('click', () => { pendingImport = null; visible('importPanel', false); $('importFile').value = ''; editorMsg = '取り込みをやめました。'; refreshEditor(); });
+  $('formBack').addEventListener('click', discardForm);
+  $('cancelEdit').addEventListener('click', discardForm);
+  $('qform').addEventListener('submit', e => { e.preventDefault(); saveForm(); });
+  $('previewBtn').addEventListener('click', showPreview);
+  $('pvReset').addEventListener('click', () => { previewResult = null; renderPreview(); });
+  $('templateSelect').addEventListener('change', e => applyTemplate(e.target.value));
+  $('filterSubject').addEventListener('change', refreshEditor);
+  $('filterTopic').addEventListener('change', refreshEditor);
+  $('filterText').addEventListener('input', refreshEditor);
+  document.addEventListener('keydown', e => {
+    if ($('play').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (/^[1-4]$/.test(e.key) && !resultAt(data.run, data.run.i)) {
+      e.preventDefault();
+      const order = data.run.orders?.[data.run.i] || [0, 1, 2, 3];
+      choose(order[Number(e.key) - 1]);
     }
   });
-  sync();home();
+  populateTemplates();
+  sync(); home();
 })();
 </script>
 </body></html>
