@@ -56,6 +56,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 .err{color:var(--bad);font-size:14px;margin:0 0 10px}.err ul{margin:4px 0 0;padding-left:1.2em}
 .note{font-size:12px;color:var(--dim);margin-top:6px}
 @media(max-width:420px){header,main,footer{padding-left:14px;padding-right:14px}main{padding-top:21px}.card{padding:14px}.toolbar{font-size:12px}.filters{grid-template-columns:1fr}.qactions button{flex:1 1 auto}}
+.real-extra{border-top:1px solid var(--line);margin-top:8px;padding-top:10px}.real-extra summary{font-weight:650;cursor:pointer;color:var(--green);padding:6px 0}.focusrow{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;font-weight:700}.focusrow small{display:block;font-weight:450;color:var(--dim);margin-top:3px}.focusrow b{white-space:nowrap;color:var(--green);font-size:13px}
 </style>
 </head>
 <body>
@@ -70,12 +71,19 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <button type="button" class="tile" data-mode="la">線形代数<span>階数・固有値・対角化など</span></button>
 <button type="button" class="tile" data-mode="ca">微積分<span>極限・積分・ヘッセ行列など</span></button>
 <button type="button" class="tile" data-mode="calc">計算問題だけ<span>紙で計算してからタップ</span></button>
+<button type="button" class="tile" id="focusBtn">単元別トレーニング<span>未回答・要復習を優先</span></button>
 <button type="button" class="tile edit" id="editBtn">問題を編集<span>自作・編集版・JSONバックアップ</span></button>
 <button type="button" class="tile review" id="reviewBtn" data-mode="review"><strong>間違えた問題だけ</strong><b id="reviewCount">0問</b></button>
 </div>
 <button type="button" class="sub" id="continueBtn" hidden>途中から再開 →</button>
 <p class="meta" id="history"></p>
-<aside class="sources" aria-labelledby="sourcesName"><strong id="sourcesName">広島大学 機械工学・一般Bの過去問</strong><p>2026年1月実施。初見なら問題だけ開いて、紙で90分の模試に。</p><div class="source-links"><a href="https://www.hiroshima-u.ac.jp/system/files/296255/09_%E6%A9%9F%E6%A2%B0%E5%B7%A5%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACB%EF%BC%89.pdf" target="_blank" rel="noopener noreferrer">問題 PDF ↗</a><a href="https://www.hiroshima-u.ac.jp/system/files/296261/09_%E6%A9%9F%E6%A2%B0%E5%B7%A5%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACB%EF%BC%89%E8%A7%A3%E7%AD%94%E4%BE%8B%E7%AD%89.pdf" target="_blank" rel="noopener noreferrer">解答例・出題意図 PDF ↗</a><a href="https://www.hiroshima-u.ac.jp/adse/admission/m_admission/m_examinations" target="_blank" rel="noopener noreferrer">大学公式の過去問一覧 ↗</a></div></aside>
+<aside class="sources" aria-labelledby="sourcesName"><strong id="sourcesName">広島大学 機械工学・一般Bの過去問</strong><p>2026年1月実施。初見なら問題だけ開いて、紙で90分の模試に。</p><div class="source-links"><a href="https://www.hiroshima-u.ac.jp/system/files/296255/09_%E6%A9%9F%E6%A2%B0%E5%B7%A5%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACB%EF%BC%89.pdf" target="_blank" rel="noopener noreferrer">問題 PDF ↗</a><a href="https://www.hiroshima-u.ac.jp/system/files/296261/09_%E6%A9%9F%E6%A2%B0%E5%B7%A5%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACB%EF%BC%89%E8%A7%A3%E7%AD%94%E4%BE%8B%E7%AD%89.pdf" target="_blank" rel="noopener noreferrer">解答例・出題意図 PDF ↗</a><a href="https://www.hiroshima-u.ac.jp/adse/admission/m_admission/m_examinations" target="_blank" rel="noopener noreferrer">大学公式の過去問一覧 ↗</a></div><details class="real-extra"><summary>追加演習：2025年8月・一般A</summary><p>Ⅰ－1（数学）問題2：重積分。B日程とは異なる選抜のため、補助演習に使ってください。</p><div class="source-links"><a target="_blank" rel="noopener noreferrer" href="https://www.hiroshima-u.ac.jp/system/files/275138/04_%E6%A9%9F%E6%A2%B0%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACA%EF%BC%89.pdf#page=3">問題 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.hiroshima-u.ac.jp/system/files/275150/04_%E6%A9%9F%E6%A2%B0%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACA%EF%BC%89%E8%A7%A3%E7%AD%94%E4%BE%8B%E7%AD%89.pdf#page=3">解き終えたら解答 PDF ↗</a></div><p>機械工学の1月一般Bは2026年1月から。<a href="https://www.hiroshima-u.ac.jp/node/89942" target="_blank" rel="noopener noreferrer">大学の選抜変更通知</a></p></details></aside>
+</section>
+<section id="focus" hidden>
+<div class="toolbar"><button type="button" class="back" data-home>‹ メニュー</button><div>単元別トレーニング</div><div></div></div>
+<h2>どこから取り組む？</h2>
+<p class="meta">単元ごとに最大6問。要復習、未回答の順に優先します。回答済みは正答済みという意味ではありません。</p>
+<div id="focusGroups" class="qlist"></div>
 </section>
 <section id="play" hidden>
 <div class="toolbar"><button type="button" class="back" data-home>‹ メニュー</button><div id="mode"></div><div id="position"></div></div>
@@ -114,7 +122,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <div id="importErrors" class="err" hidden></div>
 <div class="actions"><button type="button" class="primary" id="importApply">取り込む</button><button type="button" id="importCancel">やめる</button></div>
 </section>
-<p class="meta" id="editorNote">標準38問は直接書き換えず、編集版はこのブラウザに保存します。編集すると標準問題の代わりに出題され、「元に戻す」で標準に戻せます。出題から外しても学習履歴は消えません。ログインや外部送信はありません。</p>
+<p class="meta" id="editorNote">標準44問は直接書き換えず、編集版はこのブラウザに保存します。編集すると標準問題の代わりに出題され、「元に戻す」で標準に戻せます。出題から外しても学習履歴は消えません。ログインや外部送信はありません。</p>
 <div class="filters">
 <select id="filterSubject" aria-label="科目で探す"><option value="">すべての科目</option><option value="線形代数">線形代数</option><option value="微積分">微積分</option></select>
 <select id="filterTopic" aria-label="単元で探す"><option value="">すべての単元</option></select>
@@ -178,18 +186,18 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <footer>PCは 1〜4 キーでも選べます。履歴と問題の編集はこのブラウザ内だけ。過去問の転載ではなく、計算の入口を見抜く練習です。
 <div id="volatile" class="warning" hidden>この環境では履歴を保存できません。開いている間だけ使えます。</div>
 </footer>
-<script type="application/json" id="bank">[["la01","線形代数","階数","A = [[1, 2], [2, 4]] の階数は？",["0","1","2","4"],1,"第2行は第1行の2倍。独立な行は1本だけ。","同じ見方で、3行あっても独立な行の本数だけ数える。"],["la02","線形代数","核と像","3行4列の行列 A の階数が2。Ax = 0 の解空間の次元は？",["1","4","2","3"],2,"階数・退化次数の定理より、入力の次元4から階数2を引く。","行数3ではなく、未知数の個数4を起点にする。"],["la03","線形代数","固有値","A = [[3, 5], [0, −2]] の固有値の組は？",["3 と −2","3 と 5","1 と 0","5 と −2"],0,"三角行列の固有値は対角要素。det(λI−A) = (λ−3)(λ+2)。","上三角か下三角かを先に見る。"],["la04","線形代数","対角化","A = [[2, 1], [0, 2]] は実数上で対角化できる？",["対角化できる。三角行列だから","対角化できる。固有値が2個あるから","対角化できない。行列式が0だから","対角化できない。独立な固有ベクトルが1本しかないから"],3,"(A−2I)x=0 は x₂=0。固有空間は1次元で、対角化に必要な2本が揃わない。","重解なら、固有空間の次元まで調べる。"],["la05","線形代数","行列式","3×3行列 A の行列式が2。det(−A) は？",["−2","−6","2","−8"],0,"各行に−1が掛かるので det(−A) = (−1)³det(A) = −2。","定数倍のときは次数ぶん掛ける。"],["la06","線形代数","対称行列","実対称行列 A に必ず成り立つものは？",["すべての固有値が正","直交行列で対角化できる","重複固有値がない","行列式は必ず1"],1,"スペクトル定理。実対称行列は実の固有値をもち、直交規格化した固有ベクトルを基底にできる。","対称と正定値を混同しない。"],["la07","線形代数","連立方程式","Ax=b が解をもつ必要十分条件は？",["rank(A)=rank([A|b])","rank(A)=Aの列数","rank(A)=Aの行数","rank([A|b])=0"],0,"b列を追加しても階数が増えないことは、bがAの列空間に入ることと同値。","解が存在するかと、一意かは別に判定。"],["la08","線形代数","直交射影","v=(3,4) を u=(1,1) の張る直線へ直交射影すると？",["(3,4)","(7,7)","(7/2, 7/2)","(1/2, 1/2)"],2,"projᵤv=(v·u)/(u·u) u。分子7、分母2。","uは単位ベクトルではないので分母を忘れない。"],["la09","線形代数","二次形式","Q(x,y)=x²+4xy+y² の符号は？",["正定値","負定値","半正定値","不定"],3,"(1,1) で6、(1,−1) で−2。正負の両方を取るので不定。","行列にすると非対角成分は2。"],["la10","線形代数","漸化式","Aⁿ の計算で A=PDP⁻¹ と分かっているとき、何を使う？",["Aⁿ=PDⁿP⁻¹","Aⁿ=PⁿDP⁻ⁿ","Aⁿ=DPD⁻¹","Aⁿ=P⁻¹DⁿP"],0,"隣り合う因子の P⁻¹P が毎回 I になる。残るのは P、Dⁿ、P⁻¹。","積を2回だけ展開して打ち消しを確認。"],["ca01","微積分","極限","limₓ→₀ (sin x−x)/x³ は？",["0","−1/6","1/2","1"],1,"sin x=x−x³/6+O(x⁵)。xの項は打ち消し合うので3次項が残る。","分母がx³なら、分子も3次まで見る。"],["ca02","微積分","微分","x>0 で xˣ の微分は？",["x·xˣ⁻¹","xˣ log x","xˣ(1−log x)","xˣ(log x+1)"],3,"xˣ=exp(x log x) と書く。x log x の微分は log x+1。","底も指数も変数なら対数微分が早い。"],["ca03","微積分","置換積分","∫₀¹ 2x e^(x²) dx の値は？",["e−1","e","(e−1)/2","1"],0,"u=x²、du=2x dx、積分区間は0から1。∫₀¹eᵘdu=e−1。","指数の中身の微分が、外にあるか探す。"],["ca04","微積分","部分積分","∫₀¹ x eˣ dx の値は？",["e−1","e","1","0"],2,"原始関数は (x−1)eˣ。上端0から下端−1を引いて1。","xを微分する側に置くと1に落ちる。"],["ca05","微積分","広義積分","∫₁∞ x⁻ᵖ dx が収束する条件は？",["p ≥ 0","p > 1","p ≥ 1","p < 1"],1,"p≠1では上端にR^(1−p)が現れ、p>1で0に収束。p=1はlog Rで発散。","境界値p=1は別に判定する。"],["ca06","微積分","ヘッセ行列","f(x,y)=x²+4xy+y² の原点は？",["極小点","極大点","判定不能","鞍点"],3,"原点は停留点。ヘッセ行列は [[2,4],[4,2]] で行列式は−12。固有値の符号が逆なので鞍点。","2変数なら det H<0 で鞍点。"],["ca07","微積分","判定法の限界","停留点でヘッセ行列の行列式が0。2次の判定法だけで何が言える？",["極小と確定","鞍点と確定","判定できない","極大と確定"],2,"例えば x⁴+y² は原点で極小、−x⁴+y² は原点で鞍点。どちらも原点で det H=0。","高次の項や経路ごとの符号を調べる。"],["ca08","微積分","制約付き最大化","x²+y²=1 のもとで x+y の最大値は？",["√2","2","1","1/√2"],0,"コーシー・シュワルツで x+y ≤ √2。x=y=1/√2 のとき等号。","球面上の線形関数なら、勾配と同じ方向が最大。"],["ca09","微積分","重積分","半径2の円盤で ∫∫₍円盤₎ 1 dxdy を極座標で書くと？",["∫₀²π ∫₀² 1 drdθ","∫₀²π ∫₀² r drdθ","∫₀²π ∫₀² r² drdθ","∫₀π ∫₀² r drdθ"],1,"極座標の面積要素は dxdy=r drdθ。円盤全体なので θ は0～2π。","積分範囲だけでなくヤコビアンを確認。"],["ca10","微積分","方向微分","f(x,y)=x²+2y、点(1,0)、方向(3,4)の単位ベクトルについての方向微分は？",["14","7/5","2","14/5"],3,"∇f(1,0)=(2,2)、単位方向は(3/5,4/5)。内積は6/5+8/5=14/5。","方向は単位ベクトルに直してから内積。"],["la11","線形代数","連立方程式","2x+y=7、x−y=2 を満たす (x,y) は？",["(2,3)","(3,1)","(1,3)","(4,−1)"],1,"2式を足すと 3x=9。x=3 を x−y=2 に入れて y=1。","足し引きで変数を1個消す。"],["la12","線形代数","3次行列式","A=[[1,2,0],[3,1,0],[4,5,2]]。det A は？",["−10","10","−5","−6"],0,"第3列で展開すると 2(1×1−2×3)=−10。","ゼロの多い行・列で展開する。"],["la13","線形代数","固有ベクトル","A=[[4,1],[2,3]] の固有値5に対応する固有ベクトルは？",["(1,−2)","(1,−1)","(1,1)","(0,1)"],2,"(A−5I)v=0 の第1行は −x+y=0。(1,1) は第2行も満たす。","固有値を引いてから核を求める。"],["la14","線形代数","正射影","(2,0) の、(1,2) が張る直線への正射影は？",["(1,2)","(2/5,4/5)","(4/5,2/5)","(2,4)"],1,"係数は内積2を方向ベクトルの長さの二乗5で割った2/5。","方向が単位ベクトルでなければ二乗ノルムで割る。"],["la15","線形代数","逆行列","A=[[2,1],[3,2]]。A⁻¹ の右上の成分は？",["1","−3","2","−1"],3,"det A=4−3=1。2×2の逆行列は [[2,−1],[−3,2]]。","対角成分を交換し、非対角成分の符号を反転。"],["la16","線形代数","線形写像の核","T(x,y,z)=(x+y,y+z)。核の基底を1つ選べ。",["{(1,−1,1)}","{(1,1,−1)}","{(0,1,0)}","{(1,−1,−1)}"],0,"x+y=0、y+z=0 より (x,y,z)=t(1,−1,1)。","T(v)=0 を直接連立する。"],["ca11","微積分","置換積分","∫₀¹ 2x/(1+x²) dx の値は？",["1/2","1","log 2","2 log 2"],2,"u=1+x² で du=2x dx。積分は u=1→2 の 1/u なので log 2。","置換したら端点も変換する。"],["ca12","微積分","テイラー展開","limₓ→₀ (sin x−x)/x³ は？",["1/6","−1/6","0","−1/2"],1,"sin x=x−x³/6+O(x⁵) なので、x³で割ると −1/6 が残る。","打ち消された後の最初の項を見る。"],["ca13","微積分","三角領域の積分","D: 0≤y≤x≤1。∫∫ᴅ y dxdy の値は？",["1/3","1/2","1/12","1/6"],3,"先に y を0からxまで積分して x²/2。その後xを0から1まで積分して1/6。","三角領域を縦に切る。"],["ca14","微積分","2変数の最小値","f(x,y)=x²+2y²−4x+4y+7 の最小値は？",["1","−1","3","7"],0,"f=(x−2)²+2(y+1)²+1。各二乗をゼロにすると最小値1。","混合項がなければ平方完成が速い。"],["ca15","微積分","体積","y=x²、y=0、x=0、x=1 で囲まれる領域をx軸周りに回した体積は？",["π/3","π/4","π/5","π/2"],2,"断面は半径 x² の円なので、面積は πx⁴。0から1まで積分して π/5。","半径を二乗して断面積にする。"],["ca16","微積分","円盤上の重積分","単位円盤で ∬ (x²+y²) dxdy の値は？",["π","2π","π/3","π/2"],3,"極座標で被積分関数は r²、面積要素は r dr dθ。2π∫₀¹r³dr=π/2。","関数の r² と面積要素の r を区別する。"],["ca17","微積分","テイラー展開","limₓ→₀ (cos x−1+x²/2)/x⁴ は？",["−1/24","1/24","1/2","0"],1,"cos x=1−x²/2+x⁴/24+O(x⁶)。定数項と2次項が打ち消し合い、4次項が残る。","低次の項が消えるなら分母と同じ次数まで展開する。"],["la17","線形代数","クラメルの公式","x+y+z=2、2x−y+z=0、x+2y−z=3。クラメルの公式で y は？",["4/7","7/9","9/7","−9/7"],2,"係数行列の行列式は7。第2列を右辺 (2,0,3) に置き換えた行列式は9。したがって y=9/7。","紙で確認：置き換える列と、行列式の比を書く。"],["la18","線形代数","直交対角化","A=[[4,2],[2,4]]。Q の列が順に (1,−1)/√2 と (1,1)/√2 のとき、QᵀAQ は？",["diag(6,2)","diag(2,6)","diag(4,4)","diag(−2,6)"],1,"A を Q の第1列に掛けると2倍、第2列に掛けると6倍。QᵀQ=I より対角成分は列と同じ順番で2,6。","紙で確認：A(1,−1)ᵀ を実際に計算する。"],["la19","線形代数","パラメータと階数","A=[[1,0,1],[0,1,1],[1,1,t]] の階数が2になる実数 t は？",["0","1","−2","2"],3,"第3行から第1行と第2行を引くと (0,0,t−2)。上2行は独立なので、第3行がゼロとなる t=2 のときだけ階数2。","紙で確認：第3行に施す行基本変形を書く。"],["ca18","微積分","楕円上の重積分","D: x²/4+y²≤1。∬ᴅ x² dxdy の値は？",["π/2","π","2π","4π"],2,"x=2r cosθ、y=r sinθ と置くとヤコビアンは2r。積分は 8∫₀¹ r³dr × ∫₀²π cos²θdθ = 2π。","紙で確認：r と θ の範囲、ヤコビアン 2r を書く。"],["ca19","微積分","最小二乗法","点 (0,1)、(1,2)、(2,2) に直線 y=a+bx を当てはめる。縦方向の残差の二乗和を最小にする (a,b) は？",["(1,1/2)","(7/6,1/2)","(7/6,−1/2)","(1/2,7/6)"],1,"二乗和を偏微分すると 3a+3b=5、3a+5b=6。解は (7/6,1/2)。ヘッセ行列は左上成分6、行列式24で正定値。","紙で確認：a について偏微分し、最初の式を導く。"],["ca20","微積分","テイラー展開の係数","x=0 まわりの eˣ sin x のテイラー展開で、x³ の係数は？",["1/6","1/2","−1/6","1/3"],3,"eˣ=1+x+x²/2+O(x³)、sin x=x−x³/6+O(x⁵)。x³ を作る2組を足すと 1/2−1/6=1/3。","紙で確認：積から x³ になる項を2つだけ抜き出す。"]]</script>
+<script type="application/json" id="bank">[["la01","線形代数","階数","A = [[1, 2], [2, 4]] の階数は？",["0","1","2","4"],1,"第2行は第1行の2倍。独立な行は1本だけ。","同じ見方で、3行あっても独立な行の本数だけ数える。"],["la02","線形代数","核と像","3行4列の行列 A の階数が2。Ax = 0 の解空間の次元は？",["1","4","2","3"],2,"階数・退化次数の定理より、入力の次元4から階数2を引く。","行数3ではなく、未知数の個数4を起点にする。"],["la03","線形代数","固有値","A = [[3, 5], [0, −2]] の固有値の組は？",["3 と −2","3 と 5","1 と 0","5 と −2"],0,"三角行列の固有値は対角要素。det(λI−A) = (λ−3)(λ+2)。","上三角か下三角かを先に見る。"],["la04","線形代数","対角化","A = [[2, 1], [0, 2]] は実数上で対角化できる？",["対角化できる。三角行列だから","対角化できる。固有値が2個あるから","対角化できない。行列式が0だから","対角化できない。独立な固有ベクトルが1本しかないから"],3,"(A−2I)x=0 は x₂=0。固有空間は1次元で、対角化に必要な2本が揃わない。","重解なら、固有空間の次元まで調べる。"],["la05","線形代数","行列式","3×3行列 A の行列式が2。det(−A) は？",["−2","−6","2","−8"],0,"各行に−1が掛かるので det(−A) = (−1)³det(A) = −2。","定数倍のときは次数ぶん掛ける。"],["la06","線形代数","対称行列","実対称行列 A に必ず成り立つものは？",["すべての固有値が正","直交行列で対角化できる","重複固有値がない","行列式は必ず1"],1,"スペクトル定理。実対称行列は実の固有値をもち、直交規格化した固有ベクトルを基底にできる。","対称と正定値を混同しない。"],["la07","線形代数","連立方程式","Ax=b が解をもつ必要十分条件は？",["rank(A)=rank([A|b])","rank(A)=Aの列数","rank(A)=Aの行数","rank([A|b])=0"],0,"b列を追加しても階数が増えないことは、bがAの列空間に入ることと同値。","解が存在するかと、一意かは別に判定。"],["la08","線形代数","直交射影","v=(3,4) を u=(1,1) の張る直線へ直交射影すると？",["(3,4)","(7,7)","(7/2, 7/2)","(1/2, 1/2)"],2,"projᵤv=(v·u)/(u·u) u。分子7、分母2。","uは単位ベクトルではないので分母を忘れない。"],["la09","線形代数","二次形式","Q(x,y)=x²+4xy+y² の符号は？",["正定値","負定値","半正定値","不定"],3,"(1,1) で6、(1,−1) で−2。正負の両方を取るので不定。","行列にすると非対角成分は2。"],["la10","線形代数","漸化式","Aⁿ の計算で A=PDP⁻¹ と分かっているとき、何を使う？",["Aⁿ=PDⁿP⁻¹","Aⁿ=PⁿDP⁻ⁿ","Aⁿ=DPD⁻¹","Aⁿ=P⁻¹DⁿP"],0,"隣り合う因子の P⁻¹P が毎回 I になる。残るのは P、Dⁿ、P⁻¹。","積を2回だけ展開して打ち消しを確認。"],["ca01","微積分","極限","limₓ→₀ (sin x−x)/x³ は？",["0","−1/6","1/2","1"],1,"sin x=x−x³/6+O(x⁵)。xの項は打ち消し合うので3次項が残る。","分母がx³なら、分子も3次まで見る。"],["ca02","微積分","微分","x>0 で xˣ の微分は？",["x·xˣ⁻¹","xˣ log x","xˣ(1−log x)","xˣ(log x+1)"],3,"xˣ=exp(x log x) と書く。x log x の微分は log x+1。","底も指数も変数なら対数微分が早い。"],["ca03","微積分","置換積分","∫₀¹ 2x e^(x²) dx の値は？",["e−1","e","(e−1)/2","1"],0,"u=x²、du=2x dx、積分区間は0から1。∫₀¹eᵘdu=e−1。","指数の中身の微分が、外にあるか探す。"],["ca04","微積分","部分積分","∫₀¹ x eˣ dx の値は？",["e−1","e","1","0"],2,"原始関数は (x−1)eˣ。上端0から下端−1を引いて1。","xを微分する側に置くと1に落ちる。"],["ca05","微積分","広義積分","∫₁∞ x⁻ᵖ dx が収束する条件は？",["p ≥ 0","p > 1","p ≥ 1","p < 1"],1,"p≠1では上端にR^(1−p)が現れ、p>1で0に収束。p=1はlog Rで発散。","境界値p=1は別に判定する。"],["ca06","微積分","ヘッセ行列","f(x,y)=x²+4xy+y² の原点は？",["極小点","極大点","判定不能","鞍点"],3,"原点は停留点。ヘッセ行列は [[2,4],[4,2]] で行列式は−12。固有値の符号が逆なので鞍点。","2変数なら det H<0 で鞍点。"],["ca07","微積分","判定法の限界","停留点でヘッセ行列の行列式が0。2次の判定法だけで何が言える？",["極小と確定","鞍点と確定","判定できない","極大と確定"],2,"例えば x⁴+y² は原点で極小、−x⁴+y² は原点で鞍点。どちらも原点で det H=0。","高次の項や経路ごとの符号を調べる。"],["ca08","微積分","制約付き最大化","x²+y²=1 のもとで x+y の最大値は？",["√2","2","1","1/√2"],0,"コーシー・シュワルツで x+y ≤ √2。x=y=1/√2 のとき等号。","球面上の線形関数なら、勾配と同じ方向が最大。"],["ca09","微積分","重積分","半径2の円盤で ∫∫₍円盤₎ 1 dxdy を極座標で書くと？",["∫₀²π ∫₀² 1 drdθ","∫₀²π ∫₀² r drdθ","∫₀²π ∫₀² r² drdθ","∫₀π ∫₀² r drdθ"],1,"極座標の面積要素は dxdy=r drdθ。円盤全体なので θ は0～2π。","積分範囲だけでなくヤコビアンを確認。"],["ca10","微積分","方向微分","f(x,y)=x²+2y、点(1,0)、方向(3,4)の単位ベクトルについての方向微分は？",["14","7/5","2","14/5"],3,"∇f(1,0)=(2,2)、単位方向は(3/5,4/5)。内積は6/5+8/5=14/5。","方向は単位ベクトルに直してから内積。"],["la11","線形代数","連立方程式","2x+y=7、x−y=2 を満たす (x,y) は？",["(2,3)","(3,1)","(1,3)","(4,−1)"],1,"2式を足すと 3x=9。x=3 を x−y=2 に入れて y=1。","足し引きで変数を1個消す。"],["la12","線形代数","3次行列式","A=[[1,2,0],[3,1,0],[4,5,2]]。det A は？",["−10","10","−5","−6"],0,"第3列で展開すると 2(1×1−2×3)=−10。","ゼロの多い行・列で展開する。"],["la13","線形代数","固有ベクトル","A=[[4,1],[2,3]] の固有値5に対応する固有ベクトルは？",["(1,−2)","(1,−1)","(1,1)","(0,1)"],2,"(A−5I)v=0 の第1行は −x+y=0。(1,1) は第2行も満たす。","固有値を引いてから核を求める。"],["la14","線形代数","正射影","(2,0) の、(1,2) が張る直線への正射影は？",["(1,2)","(2/5,4/5)","(4/5,2/5)","(2,4)"],1,"係数は内積2を方向ベクトルの長さの二乗5で割った2/5。","方向が単位ベクトルでなければ二乗ノルムで割る。"],["la15","線形代数","逆行列","A=[[2,1],[3,2]]。A⁻¹ の右上の成分は？",["1","−3","2","−1"],3,"det A=4−3=1。2×2の逆行列は [[2,−1],[−3,2]]。","対角成分を交換し、非対角成分の符号を反転。"],["la16","線形代数","線形写像の核","T(x,y,z)=(x+y,y+z)。核の基底を1つ選べ。",["{(1,−1,1)}","{(1,1,−1)}","{(0,1,0)}","{(1,−1,−1)}"],0,"x+y=0、y+z=0 より (x,y,z)=t(1,−1,1)。","T(v)=0 を直接連立する。"],["ca11","微積分","置換積分","∫₀¹ 2x/(1+x²) dx の値は？",["1/2","1","log 2","2 log 2"],2,"u=1+x² で du=2x dx。積分は u=1→2 の 1/u なので log 2。","置換したら端点も変換する。"],["ca12","微積分","テイラー展開","limₓ→₀ (sin x−x)/x³ は？",["1/6","−1/6","0","−1/2"],1,"sin x=x−x³/6+O(x⁵) なので、x³で割ると −1/6 が残る。","打ち消された後の最初の項を見る。"],["ca13","微積分","三角領域の積分","D: 0≤y≤x≤1。∫∫ᴅ y dxdy の値は？",["1/3","1/2","1/12","1/6"],3,"先に y を0からxまで積分して x²/2。その後xを0から1まで積分して1/6。","三角領域を縦に切る。"],["ca14","微積分","2変数の最小値","f(x,y)=x²+2y²−4x+4y+7 の最小値は？",["1","−1","3","7"],0,"f=(x−2)²+2(y+1)²+1。各二乗をゼロにすると最小値1。","混合項がなければ平方完成が速い。"],["ca15","微積分","体積","y=x²、y=0、x=0、x=1 で囲まれる領域をx軸周りに回した体積は？",["π/3","π/4","π/5","π/2"],2,"断面は半径 x² の円なので、面積は πx⁴。0から1まで積分して π/5。","半径を二乗して断面積にする。"],["ca16","微積分","円盤上の重積分","単位円盤で ∬ (x²+y²) dxdy の値は？",["π","2π","π/3","π/2"],3,"極座標で被積分関数は r²、面積要素は r dr dθ。2π∫₀¹r³dr=π/2。","関数の r² と面積要素の r を区別する。"],["ca17","微積分","テイラー展開","limₓ→₀ (cos x−1+x²/2)/x⁴ は？",["−1/24","1/24","1/2","0"],1,"cos x=1−x²/2+x⁴/24+O(x⁶)。定数項と2次項が打ち消し合い、4次項が残る。","低次の項が消えるなら分母と同じ次数まで展開する。"],["la17","線形代数","クラメルの公式","x+y+z=2、2x−y+z=0、x+2y−z=3。クラメルの公式で y は？",["4/7","7/9","9/7","−9/7"],2,"係数行列の行列式は7。第2列を右辺 (2,0,3) に置き換えた行列式は9。したがって y=9/7。","紙で確認：置き換える列と、行列式の比を書く。"],["la18","線形代数","直交対角化","A=[[4,2],[2,4]]。Q の列が順に (1,−1)/√2 と (1,1)/√2 のとき、QᵀAQ は？",["diag(6,2)","diag(2,6)","diag(4,4)","diag(−2,6)"],1,"A を Q の第1列に掛けると2倍、第2列に掛けると6倍。QᵀQ=I より対角成分は列と同じ順番で2,6。","紙で確認：A(1,−1)ᵀ を実際に計算する。"],["la19","線形代数","パラメータと階数","A=[[1,0,1],[0,1,1],[1,1,t]] の階数が2になる実数 t は？",["0","1","−2","2"],3,"第3行から第1行と第2行を引くと (0,0,t−2)。上2行は独立なので、第3行がゼロとなる t=2 のときだけ階数2。","紙で確認：第3行に施す行基本変形を書く。"],["ca18","微積分","楕円上の重積分","D: x²/4+y²≤1。∬ᴅ x² dxdy の値は？",["π/2","π","2π","4π"],2,"x=2r cosθ、y=r sinθ と置くとヤコビアンは2r。積分は 8∫₀¹ r³dr × ∫₀²π cos²θdθ = 2π。","紙で確認：r と θ の範囲、ヤコビアン 2r を書く。"],["ca19","微積分","最小二乗法","点 (0,1)、(1,2)、(2,2) に直線 y=a+bx を当てはめる。縦方向の残差の二乗和を最小にする (a,b) は？",["(1,1/2)","(7/6,1/2)","(7/6,−1/2)","(1/2,7/6)"],1,"二乗和を偏微分すると 3a+3b=5、3a+5b=6。解は (7/6,1/2)。ヘッセ行列は左上成分6、行列式24で正定値。","紙で確認：a について偏微分し、最初の式を導く。"],["ca20","微積分","テイラー展開の係数","x=0 まわりの eˣ sin x のテイラー展開で、x³ の係数は？",["1/6","1/2","−1/6","1/3"],3,"eˣ=1+x+x²/2+O(x³)、sin x=x−x³/6+O(x⁵)。x³ を作る2組を足すと 1/2−1/6=1/3。","紙で確認：積から x³ になる項を2つだけ抜き出す。"],["la20","線形代数","連立方程式","x+y+z=2、2x+2y+2z=t、x−y=0 が解をもつ t は？",["2","4","0","すべての実数"],1,"第2式の左辺は第1式の2倍。右辺も2×2=4でなければ矛盾する。t=4なら x=y、z=2−2x で解がある。","拡大係数行列で第2行から第1行の2倍を引く。"],["la21","線形代数","漸化式","A=[[2,1],[1,2]]。v=(1,1)ᵀ のとき A⁴v は？",["(16,16)ᵀ","(9,9)ᵀ","(64,64)ᵀ","(81,81)ᵀ"],3,"Av=3v だから A⁴v=3⁴v=81v。行列の4乗を全成分計算する必要はない。","Av を1回だけ計算して固有値を確認する。"],["la22","線形代数","直交射影","u=(1,2,2)、v=(2,1,0)。v を u に直交する平面へ正射影したベクトルは？",["(14/9,1/9,−8/9)","(4/9,8/9,8/9)","(14/9,−1/9,−8/9)","(2,1,0)"],0,"v·u=4、u·u=9。v−(4/9)u=(14/9,1/9,−8/9)。","答えと u の内積が0か確かめる。"],["ca21","微積分","三角領域の積分","D: 0≤x≤2, x/2≤y≤1。積分の順序を入れ替えた範囲は？",["0≤y≤1, 0≤x≤2y","0≤y≤1, y≤x≤2","0≤y≤2, 0≤x≤y","0≤y≤1, 2y≤x≤2"],0,"x/2≤y は x≤2y と同値。固定した y に対して x は0から2y、y は0から1。","三角形の頂点 (0,0),(0,1),(2,1) を紙に描く。"],["ca22","微積分","広義積分","∫₀¹ ln x dx を広義積分として計算した値は？",["0","1","−1","発散"],2,"x ln x−x が原始関数。x→0⁺で x ln x→0 だから値は−1。端点で被積分関数が発散しても積分は収束する。","下端を ε>0 と置き、最後に ε→0⁺ とする。"],["ca23","微積分","ヘッセ行列","f(x,y)=3x²+2xy+y²−8x−4y の停留点 (1,1) は？",["極大点","鞍点","判定不能","厳密な極小点"],3,"H=[[6,2],[2,2]]。det H=12−4=8>0、fₓₓ=6>0 なので正定値。","勾配が(0,0)であることと、ヘッセ行列の先頭小行列式を確認する。"]]</script>
 <script>(() => {
   const rawBank = JSON.parse(document.getElementById('bank').textContent);
   const HISTORY_KEY = 'inshi-tap-v1';
   const EDITS_KEY = 'inshi-tap-edits-v1';
   const SUBJECTS = ['線形代数', '微積分'];
-  // Keep ca12 addressable for old sessions and mistake history. It is not in the 38 editable questions.
+  // Keep ca12 addressable for old sessions and mistake history. It is not in the 44 editable questions.
   const LEGACY = new Set(['ca12']);
   const $ = id => document.getElementById(id);
   const visible = (id, yes) => { $(id).hidden = !yes; };
   const txt = (id, s) => { $(id).textContent = s; };
-  const modes = {mix:'ミックス',la:'線形代数',ca:'微積分',calc:'計算問題',review:'間違い直し'};
+  const modes = {mix:'ミックス',la:'線形代数',ca:'微積分',calc:'計算問題',review:'間違い直し',focus:'単元別'};
   const modeSubject = {la:'線形代数', ca:'微積分'};
 
   // Standard bank stays read-only. Edits live as copies with their own ids.
@@ -364,7 +372,54 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     }
     return shuffle(picks);
   }
-  function start(mode) {
+  // Broad study units combine closely related original topics; unfamiliar custom topics remain selectable.
+  const unitGroups = {
+    '線形代数': [
+      ['行列・連立方程式',['階数','パラメータと階数','行列式','3次行列式','連立方程式','クラメルの公式','逆行列']],
+      ['固有値・対角化',['固有値','固有ベクトル','対角化','対称行列','直交対角化','漸化式']],
+      ['線形空間・直交',['核と像','線形写像の核','直交射影','正射影','二次形式']]
+    ],
+    '微積分': [
+      ['極限・微分・展開',['極限','微分','テイラー展開','テイラー展開の係数','方向微分']],
+      ['1変数の積分',['置換積分','部分積分','広義積分','体積']],
+      ['重積分',['重積分','三角領域の積分','円盤上の重積分','楕円上の重積分']],
+      ['停留点・最適化',['ヘッセ行列','判定法の限界','制約付き最大化','2変数の最小値','最小二乗法']]
+    ]
+  };
+  function unitOf(q) {
+    const group = (unitGroups[q.subject] || []).find(row => row[1].includes(q.topic));
+    return q.subject + '：' + (group ? group[0] : q.topic);
+  }
+  function focusPick(pool, label) {
+    const group = shuffle(pool.filter(q => unitOf(q) === label));
+    const priority = q => data.marks[q.id]?.review ? 0 : !data.marks[q.id]?.n ? 1 : 2;
+    return group.sort((a,b) => priority(a)-priority(b)).slice(0,6);
+  }
+  function openFocus() {
+    visible('menu', false); visible('play',false); visible('done',false); visible('editor',false); visible('focus',true);
+    const host = $('focusGroups'); host.replaceChildren();
+    const groups = new Map();
+    for (const q of activePool()) {
+      const label=unitOf(q);
+      if (!groups.has(label)) groups.set(label,[]);
+      groups.get(label).push(q);
+    }
+    for (const subject of SUBJECTS) {
+      for (const [label, qs] of groups) {
+        if (qs[0].subject !== subject) continue;
+        const answered=qs.filter(q=>data.marks[q.id]?.n>0).length;
+        const due=qs.filter(q=>data.marks[q.id]?.review).length;
+        const b=document.createElement('button'), info=document.createElement('span'), sub=document.createElement('small'), mark=document.createElement('b');
+        b.type='button'; b.className='focusrow';
+        info.textContent=label; sub.textContent='回答済み '+answered+'/'+qs.length+'問 · 要復習 '+due+'問'; info.append(sub);
+        mark.textContent=Math.min(6,qs.length)+'問 →'; b.append(info,mark);
+        b.addEventListener('click',()=>start('focus',label)); host.append(b);
+      }
+    }
+    if (!groups.size) { const p=document.createElement('p'); p.textContent='出題できる問題がありません。問題編集で出題に戻してください。'; host.append(p); }
+    window.scrollTo(0,0);
+  }
+  function start(mode, unit) {
     const pool = activePool();
     let picked;
     if (mode === 'review') {
@@ -374,17 +429,18 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
         seen.add(q.question);
         return true;
       }).slice(0, 6);
-    } else if (mode === 'mix') picked = balanced();
+    } else if (mode === 'focus') picked = focusPick(pool,unit);
+    else if (mode === 'mix') picked = balanced();
     else if (mode === 'calc') picked = shuffle(SUBJECTS.flatMap(subject => shuffle(pool.filter(q => q.subject === subject && isCalc(q))).slice(0, 3)));
     else picked = shuffle(pool.filter(q => q.subject === modeSubject[mode])).slice(0, 6);
     if (!picked.length) return;
     const snap = {};
     picked.forEach(q => { snap[q.id] = snapshotOf(q); });
-    data.run = {mode, ids: picked.map(q => q.id), orders: picked.map(() => shuffle([0, 1, 2, 3])), i: 0, log: [], snap};
+    data.run = {mode, ...(mode==='focus'?{unit}:{}), ids: picked.map(q => q.id), orders: picked.map(() => shuffle([0, 1, 2, 3])), i: 0, log: [], snap};
     sync(); show();
   }
   function home() {
-    visible('menu', true); visible('play', false); visible('done', false); visible('editor', false);
+    visible('menu', true); visible('play', false); visible('done', false); visible('editor', false); visible('focus',false);
     count();
   }
   function choose(x) {
@@ -410,8 +466,8 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     if (r.i >= r.ids.length) return done();
     const q = runQuestion(r, r.i), result = resultAt(r, r.i);
     if (!q) { data.run = null; return home(); }
-    visible('menu', false); visible('play', true); visible('done', false); visible('editor', false);
-    txt('mode', modes[r.mode]);
+    visible('menu', false); visible('play', true); visible('done', false); visible('editor', false); visible('focus',false);
+    txt('mode', r.mode==='focus'&&r.unit?r.unit:modes[r.mode]);
     txt('position', (r.i + 1) + ' / ' + r.ids.length);
     $('progress').style.width = (100 * (r.i + 1) / r.ids.length) + '%';
     txt('topic', q.subject + ' · ' + q.topic);
@@ -439,7 +495,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   }
   function done() {
     const r = data.run;
-    visible('menu', false); visible('play', false); visible('done', true); visible('editor', false);
+    visible('menu', false); visible('play', false); visible('done', true); visible('editor', false); visible('focus',false);
     txt('score', r.log.filter(x => x.correct).length + ' / ' + r.ids.length);
     txt('doneNote', pending().length ? '復習待ち ' + pending().length + '問。2回続けて正解すると復習リストから外れます。' : 'いま復習待ちの問題はありません。');
     $('reviewAgain').disabled = !pending().length;
@@ -841,7 +897,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     const rows = editorRows();
     const active = new Set(activePool().map(q => q.id));
     const activeCount = rows.filter(r => active.has(r.q.id)).length;
-    txt('editorSummary', '全 ' + rows.length + '問（出題中 ' + activeCount + '問 / 出題外 ' + (rows.length - activeCount) + '問）· 標準38問は元のまま保持');
+    txt('editorSummary', '全 ' + rows.length + '問（出題中 ' + activeCount + '問 / 出題外 ' + (rows.length - activeCount) + '問）· 標準44問は元のまま保持');
     txt('editorMsg', editorMsg);
     const topics = [...new Set(rows.map(r => r.q.topic))].sort((a, b) => a.localeCompare(b, 'ja'));
     const topicSel = $('filterTopic'), cur = topicSel.value;
@@ -1068,6 +1124,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   $('next').addEventListener('click', next);
   $('continueBtn').addEventListener('click', show);
   $('editBtn').addEventListener('click', openEditor);
+  $('focusBtn').addEventListener('click',openFocus);
   $('addQuestion').addEventListener('click', () => openForm({kind: 'new'}));
   $('randomAdd').addEventListener('click', openRandomForm);
   $('exportBtn').addEventListener('click', exportEdits);
@@ -1098,4 +1155,5 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 })();
 </script>
 </body></html>
+
 
