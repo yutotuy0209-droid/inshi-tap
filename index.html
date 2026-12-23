@@ -68,6 +68,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <p class="lead">式の入力は不要。1つ選ぶと正誤と、次に見るべきポイントが出ます。</p>
 <div class="menu">
 <button type="button" class="primary tile mix" data-mode="generated">数値が変わる6問<span>線形代数3問＋微積分3問 · 毎回自動生成</span></button>
+<button type="button" class="tile mix" data-mode="chain">行列の累乗・固有値 4連問<span>過去問型 · 同じ行列で(a)〜(d)を順に解く · 毎回数値が変わる</span></button>
 <button type="button" class="tile mix" data-mode="mix">標準6問ミックス<span>既存問題から · 学習履歴と要復習を優先</span></button>
 <button type="button" class="tile" data-mode="la">線形代数<span>階数・固有値・対角化など</span></button>
 <button type="button" class="tile" data-mode="ca">微積分<span>極限・積分・ヘッセ行列など</span></button>
@@ -76,6 +77,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <button type="button" class="tile edit" id="editBtn">問題を編集<span>自作・編集版・JSONバックアップ</span></button>
 <button type="button" class="tile review" id="reviewBtn" data-mode="review"><strong>間違えた問題だけ</strong><b id="reviewCount">0問</b></button>
 </div>
+<button type="button" class="sub" id="continueChain" hidden>行列4連問の途中から再開 →</button>
 <button type="button" class="sub" id="continueGenerated" hidden>数値生成の途中から再開 →</button>
 <button type="button" class="sub" id="continueBtn" hidden>標準演習の途中から再開 →</button>
 <p class="meta" id="generatedStats"></p>
@@ -104,6 +106,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <div class="score" id="score"></div>
 <p class="lead" id="doneNote"></p>
 <button type="button" class="primary" id="newGenerated" data-mode="generated" hidden>別の数値で6問 →</button>
+<button type="button" class="primary" id="newChain" data-mode="chain" hidden>別の行列で4連問 →</button>
 <button type="button" class="primary" id="reviewAgain" data-mode="review">間違い直し</button>
 <button type="button" data-home>メニューへ</button>
 </section>
@@ -201,7 +204,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   const $ = id => document.getElementById(id);
   const visible = (id, yes) => { $(id).hidden = !yes; };
   const txt = (id, s) => { $(id).textContent = s; };
-  const modes = {mix:'ミックス',la:'線形代数',ca:'微積分',calc:'計算問題',review:'間違い直し',focus:'単元別',generated:'数値生成'};
+  const modes = {mix:'ミックス',la:'線形代数',ca:'微積分',calc:'計算問題',review:'間違い直し',focus:'単元別',generated:'数値生成',chain:'行列4連問'};
   const modeSubject = {la:'線形代数', ca:'微積分'};
 
   // Standard bank stays read-only. Edits live as copies with their own ids.
@@ -330,11 +333,13 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   const currentRun = () => data[activeRun];
   if (!data.generatedMarks || typeof data.generatedMarks !== 'object' || Array.isArray(data.generatedMarks)) data.generatedMarks = {};
   if (!data.lastGenerated || typeof data.lastGenerated !== 'object' || Array.isArray(data.lastGenerated)) data.lastGenerated = {};
-  const gRun = data.generatedRun;
-  if (gRun && (gRun.mode !== 'generated' || !Array.isArray(gRun.ids) || gRun.ids.length !== 6 ||
-      !Array.isArray(gRun.log) || !Array.isArray(gRun.templateKeys) || gRun.templateKeys.length !== 6 ||
-      !gRun.snap || gRun.ids.some(id => !gRun.snap[id] || questionErrors(gRun.snap[id]).length) ||
-      !Number.isInteger(gRun.i) || gRun.i < 0 || gRun.i > gRun.ids.length)) data.generatedRun = null;
+  for (const [key,mode,size] of [['generatedRun','generated',6],['chainRun','chain',4]]) {
+    const r = data[key];
+    if (r && (r.mode !== mode || !Array.isArray(r.ids) || r.ids.length !== size ||
+        !Array.isArray(r.log) || !Array.isArray(r.templateKeys) || r.templateKeys.length !== size ||
+        !r.snap || r.ids.some(id => !r.snap[id] || questionErrors(r.snap[id]).length) ||
+        !Number.isInteger(r.i) || r.i < 0 || r.i > r.ids.length)) data[key] = null;
+  }
   const runQuestion = (r, i) => {
     const id = r.ids[i];
     if (r.snap && r.snap[id]) return r.snap[id];
@@ -368,6 +373,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     $('reviewBtn').disabled = !due.length;
     visible('continueBtn', Boolean(data.run && data.run.i < data.run.ids.length));
     visible('continueGenerated', Boolean(data.generatedRun && data.generatedRun.i < data.generatedRun.ids.length));
+    visible('continueChain', Boolean(data.chainRun && data.chainRun.i < data.chainRun.ids.length));
     const genCount = Object.values(data.generatedMarks).reduce((a,m)=>a+(m.n||0),0);
     txt('generatedStats', '数値生成：'+templates.length+'種類の問題型'+(genCount?' · '+genCount+'問に回答':' · 解くたびに数値を変える'));
 
@@ -438,6 +444,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   }
   function start(mode, unit) {
     if (mode === 'generated') return startGenerated();
+    if (mode === 'chain') return startChain();
     activeRun = 'run';
     const pool = activePool();
     let picked;
@@ -468,7 +475,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     const q = runQuestion(r, r.i);
     if (!q) return;
     const correct = x === q.answer;
-    const mark = r.mode === 'generated'
+    const mark = (r.mode === 'generated' || r.mode === 'chain')
       ? (data.generatedMarks[r.templateKeys[r.i]] ||= {n: 0, review: false, streak: 0})
       : (data.marks[q.id] ||= {n: 0, review: false, streak: 0});
     mark.n++;
@@ -518,9 +525,9 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     const r = currentRun();
     visible('menu', false); visible('play', false); visible('done', true); visible('editor', false); visible('focus',false);
     txt('score', r.log.filter(x => x.correct).length + ' / ' + r.ids.length);
-    const generated = r.mode === 'generated';
-    visible('newGenerated', generated); visible('reviewAgain', !generated);
-    txt('doneNote', generated ? '次のセットでは苦手な問題型を優先します。標準問題の履歴は別に保持します。'
+    const generated = r.mode === 'generated', chain = r.mode === 'chain';
+    visible('newGenerated', generated); visible('newChain', chain); visible('reviewAgain', !generated && !chain);
+    txt('doneNote', chain ? '同じ考え方を別の行列に使ってみよう。間違えた型は数値生成6問でも優先します。' : generated ? '次のセットでは苦手な問題型を優先します。標準問題の履歴は別に保持します。'
       : pending().length ? '復習待ち ' + pending().length + '問。2回続けて正解すると復習リストから外れます。' : 'いま復習待ちの問題はありません。');
     $('reviewAgain').disabled = !pending().length;
   }
@@ -830,6 +837,67 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
         reason:'原始関数は '+rat(a,den)+'·x'+sup(den)+' + ('+fmtInt(b)+')x。0と'+t+'を代入して差を取ると '+value+'。',cue:'指数を1つ増やしてその指数で割り、上下限の差を取る。'};
     }}
   );
+  // A is a nontrivial real involution: trace 0 and A²=E. Vary its entries and B polynomial.
+  const chainNames=['行列連問(a) 固有値・固有ベクトル','行列連問(b) 累乗と偶奇','行列連問(c) 行列式','行列連問(d) 零空間'];
+  const chainTopics=['固有ベクトル','漸化式','行列式','核と像'];
+  function chainParams(){
+    const h=pickOne([-5,-4,-3,-2,0,2,3,4,5]), n=1-h*h;
+    const q=pickOne([-3,-2,-1,1,2,3].filter(x=>n%x===0));
+    const k=rndInt(2,12), variant=rndInt(0,2);
+    return {h,q,k,variant};
+  }
+  function makeChain({h,q,k,variant}) {
+    const r=(1-h*h)/q,c=variant===0?-k:k,d=variant===2?k+1:k-1;
+    const A=[[h,q],[r,-h]], matrix='A = ['+A.map(rowFmt).join(', ')+']';
+    const polynomial='B = Aⁿ '+(c<0?'− ':'+ ')+Math.abs(c)+'A + '+d+'E';
+    const intro=matrix+'。'+polynomial+'（nは正の整数、Eは単位行列）。';
+    const vp=[q,1-h],vm=[q,-1-h],vstr=v=>'('+v.map(fmtInt).join(', ')+')';
+    const e=(p,m)=>'λ=1: '+vstr(p)+' / λ=−1: '+vstr(m);
+    const a=choiceSet(e(vp,vm),[e(vm,vp),'λ=2: '+vstr(vp)+' / λ=−2: '+vstr(vm),'λ=0: '+vstr(vp)+' / λ=2: '+vstr(vm)]);
+    const coeffEven=[d+1,c],coeffOdd=[d,c+1];
+    const pair=(even,odd)=>'偶数: '+rowFmt(even)+' / 奇数: '+rowFmt(odd);
+    const b=choiceSet(pair(coeffEven,coeffOdd),[
+      pair(coeffOdd,coeffEven),pair([d,c],coeffOdd),pair(coeffEven,[d,c]),pair([d+2,c],coeffOdd)]);
+    const det=([alpha,beta])=>alpha*alpha-beta*beta, de=det(coeffEven),di=det(coeffOdd);
+    const detPair=(x,y)=>'偶数: '+fmtInt(x)+' / 奇数: '+fmtInt(y);
+    const cd=choiceSet(detPair(de,di),[detPair(di,de),detPair(-de,-di),detPair(de+1,di),detPair(de,di+1),detPair(de+1,di+1)]);
+    const nullType=([alpha,beta])=>alpha+beta===0?'+':alpha-beta===0?'-':'none';
+    const ne=nullType(coeffEven),ni=nullType(coeffOdd);
+    const vec=x=>x==='none'?'非零解なし':'x=t'+vstr(x==='+'?vp:vm)+'ᵀ';
+    const cond=(x,y)=>'偶数: '+vec(x)+' / 奇数: '+vec(y);
+    const poss=['+','-','none'].flatMap(x=>['+','-','none'].map(y=>cond(x,y)));
+    const ds=choiceSet(cond(ne,ni),shuffle(poss.filter(x=>x!==cond(ne,ni))));
+    const calc='A²=E（対角成分 '+powFmt(h,2)+' + ('+fmtInt(q)+')('+fmtInt(r)+') = 1、非対角成分は0）。nが偶数なら Aⁿ=E、奇数なら Aⁿ=A。';
+    const coeffNote='B=αE+βA の [α,β] は '+pair(coeffEven,coeffOdd)+'。';
+    const eigenNote='固有方程式 λ²−1=0。固有値±1、対応ベクトルは '+e(vp,vm)+'。';
+    return [
+      {question:matrix+'。(a) 固有値と対応する固有ベクトルの組は？',...a,
+       reason:eigenNote,more:'Aのトレースは0、行列式は−1。Av=λv を直接確かめればよい。固有ベクトルの非零倍も正しい。',cue:'特性方程式 det(A−λE)=0 と (A−λE)v=0。'},
+      {question:intro+' (b) B=αE+βA とおく。nの偶奇ごとの [α,β] は？',...b,
+       reason:calc+' '+coeffNote,more:'偶数：B=(1+'+d+')E + ('+fmtInt(c)+')A。奇数：B='+d+'E + ('+fmtInt(c+1)+')A。',cue:'A²を先に計算し、nの偶数・奇数に分ける。'},
+      {question:intro+' (c) det B の値をnの偶奇ごとに求めよ。',...cd,
+       reason:coeffNote+' det B=(α+β)(α−β)=α²−β²。'+detPair(de,di)+'。',more:'Aの固有値が1,−1なので、Bの固有値はα+βとα−β。行列式はその積になる。',cue:'Bを展開して計算するか、固有値の積を使う。'},
+      {question:intro+' (d) Bx=0 を満たす非零実ベクトルxの条件は？（t≠0）',...ds,
+       reason:coeffNote+' Bの固有値はα+βとα−β。0に対応するAの固有ベクトルが解。'+cond(ne,ni)+'。',more:eigenNote+' det B≠0なら非零解はなく、det B=0ならBの零固有値に対応する固有空間が解になる。',cue:'det B=0か確認し、Bの核を調べる。'}
+    ].map((g,i)=>({...g,subject:'線形代数',topic:chainTopics[i]}));
+  }
+  chainNames.forEach((name,i)=>templates.push({name,subject:'線形代数',topic:chainTopics[i],gen:()=>makeChain(chainParams())[i]}));
+  function startChain(){
+    if(data.chainRun && data.chainRun.i<data.chainRun.ids.length && !window.confirm('途中の行列4連問を新しくしますか？')) {
+      activeRun='chainRun'; show(); return;
+    }
+    let qs;
+    for(let tries=0;tries<40;tries++){
+      qs=makeChain(chainParams());
+      if(qs[0].question!==data.lastChainMatrix)break;
+    }
+    if(qs.some(q=>questionErrors(q).length))throw new Error('行列連問の生成に失敗しました');
+    data.lastChainMatrix=qs[0].question;
+    const snap={},ids=[];
+    qs.forEach((q,i)=>{const id='chain'+i;ids.push(id);snap[id]=snapshotOf({...q,id});});
+    data.chainRun={mode:'chain',ids,templateKeys:chainNames.slice(),orders:ids.map(()=>shuffle([0,1,2,3])),i:0,log:[],snap};
+    activeRun='chainRun'; sync(); show();
+  }
   // Each generated set stores its own question snapshots; regular history stays separate.
   function startGenerated() {
     if (data.generatedRun && data.generatedRun.i < data.generatedRun.ids.length) {
@@ -1224,6 +1292,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   $('next').addEventListener('click', next);
   $('continueBtn').addEventListener('click', () => { activeRun='run'; show(); });
   $('continueGenerated').addEventListener('click', () => { activeRun='generatedRun'; show(); });
+  $('continueChain').addEventListener('click', () => { activeRun='chainRun'; show(); });
   $('editBtn').addEventListener('click', openEditor);
   $('focusBtn').addEventListener('click',openFocus);
   $('addQuestion').addEventListener('click', () => openForm({kind: 'new'}));
@@ -1257,6 +1326,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 })();
 </script>
 </body></html>
+
 
 
 
