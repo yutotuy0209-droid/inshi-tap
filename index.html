@@ -67,7 +67,8 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <h1>解き方を、選ぶ。</h1>
 <p class="lead">式の入力は不要。1つ選ぶと正誤と、次に見るべきポイントが出ます。</p>
 <div class="menu">
-<button type="button" class="primary tile mix" data-mode="mix">6問ミックスで始める<span>線形代数と微積分から</span></button>
+<button type="button" class="primary tile mix" data-mode="generated">数値が変わる6問<span>線形代数3問＋微積分3問 · 毎回自動生成</span></button>
+<button type="button" class="tile mix" data-mode="mix">標準6問ミックス<span>既存問題から · 学習履歴と要復習を優先</span></button>
 <button type="button" class="tile" data-mode="la">線形代数<span>階数・固有値・対角化など</span></button>
 <button type="button" class="tile" data-mode="ca">微積分<span>極限・積分・ヘッセ行列など</span></button>
 <button type="button" class="tile" data-mode="calc">計算問題だけ<span>紙で計算してからタップ</span></button>
@@ -75,7 +76,9 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <button type="button" class="tile edit" id="editBtn">問題を編集<span>自作・編集版・JSONバックアップ</span></button>
 <button type="button" class="tile review" id="reviewBtn" data-mode="review"><strong>間違えた問題だけ</strong><b id="reviewCount">0問</b></button>
 </div>
-<button type="button" class="sub" id="continueBtn" hidden>途中から再開 →</button>
+<button type="button" class="sub" id="continueGenerated" hidden>数値生成の途中から再開 →</button>
+<button type="button" class="sub" id="continueBtn" hidden>標準演習の途中から再開 →</button>
+<p class="meta" id="generatedStats"></p>
 <p class="meta" id="history"></p>
 <aside class="sources" aria-labelledby="sourcesName"><strong id="sourcesName">広島大学 機械工学・一般Bの過去問</strong><p>2026年1月実施。初見なら問題だけ開いて、紙で90分の模試に。</p><div class="source-links"><a href="https://www.hiroshima-u.ac.jp/system/files/296255/09_%E6%A9%9F%E6%A2%B0%E5%B7%A5%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACB%EF%BC%89.pdf" target="_blank" rel="noopener noreferrer">問題 PDF ↗</a><a href="https://www.hiroshima-u.ac.jp/system/files/296261/09_%E6%A9%9F%E6%A2%B0%E5%B7%A5%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACB%EF%BC%89%E8%A7%A3%E7%AD%94%E4%BE%8B%E7%AD%89.pdf" target="_blank" rel="noopener noreferrer">解答例・出題意図 PDF ↗</a><a href="https://www.hiroshima-u.ac.jp/adse/admission/m_admission/m_examinations" target="_blank" rel="noopener noreferrer">大学公式の過去問一覧 ↗</a></div><details class="real-extra"><summary>追加演習：2025年8月・一般A</summary><p>Ⅰ－1（数学）問題2：重積分。B日程とは異なる選抜のため、補助演習に使ってください。</p><div class="source-links"><a target="_blank" rel="noopener noreferrer" href="https://www.hiroshima-u.ac.jp/system/files/275138/04_%E6%A9%9F%E6%A2%B0%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACA%EF%BC%89.pdf#page=3">問題 PDF ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.hiroshima-u.ac.jp/system/files/275150/04_%E6%A9%9F%E6%A2%B0%E5%AD%A6%EF%BC%88%E4%B8%80%E8%88%ACA%EF%BC%89%E8%A7%A3%E7%AD%94%E4%BE%8B%E7%AD%89.pdf#page=3">解き終えたら解答 PDF ↗</a></div><p>機械工学の1月一般Bは2026年1月から。<a href="https://www.hiroshima-u.ac.jp/node/89942" target="_blank" rel="noopener noreferrer">大学の選抜変更通知</a></p></details></aside>
 </section>
@@ -100,6 +103,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 <div class="eyebrow">今回の結果</div>
 <div class="score" id="score"></div>
 <p class="lead" id="doneNote"></p>
+<button type="button" class="primary" id="newGenerated" data-mode="generated" hidden>別の数値で6問 →</button>
 <button type="button" class="primary" id="reviewAgain" data-mode="review">間違い直し</button>
 <button type="button" data-home>メニューへ</button>
 </section>
@@ -197,7 +201,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   const $ = id => document.getElementById(id);
   const visible = (id, yes) => { $(id).hidden = !yes; };
   const txt = (id, s) => { $(id).textContent = s; };
-  const modes = {mix:'ミックス',la:'線形代数',ca:'微積分',calc:'計算問題',review:'間違い直し',focus:'単元別'};
+  const modes = {mix:'ミックス',la:'線形代数',ca:'微積分',calc:'計算問題',review:'間違い直し',focus:'単元別',generated:'数値生成'};
   const modeSubject = {la:'線形代数', ca:'微積分'};
 
   // Standard bank stays read-only. Edits live as copies with their own ids.
@@ -322,6 +326,15 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   if (data.run && (!Array.isArray(data.run.ids) || !Array.isArray(data.run.log) ||
       data.run.ids.some(id => !knownForRun(data.run, id)) || !Number.isInteger(data.run.i) ||
       data.run.i < 0 || data.run.i > data.run.ids.length)) data.run = null;
+  let activeRun = 'run';
+  const currentRun = () => data[activeRun];
+  if (!data.generatedMarks || typeof data.generatedMarks !== 'object' || Array.isArray(data.generatedMarks)) data.generatedMarks = {};
+  if (!data.lastGenerated || typeof data.lastGenerated !== 'object' || Array.isArray(data.lastGenerated)) data.lastGenerated = {};
+  const gRun = data.generatedRun;
+  if (gRun && (gRun.mode !== 'generated' || !Array.isArray(gRun.ids) || gRun.ids.length !== 6 ||
+      !Array.isArray(gRun.log) || !Array.isArray(gRun.templateKeys) || gRun.templateKeys.length !== 6 ||
+      !gRun.snap || gRun.ids.some(id => !gRun.snap[id] || questionErrors(gRun.snap[id]).length) ||
+      !Number.isInteger(gRun.i) || gRun.i < 0 || gRun.i > gRun.ids.length)) data.generatedRun = null;
   const runQuestion = (r, i) => {
     const id = r.ids[i];
     if (r.snap && r.snap[id]) return r.snap[id];
@@ -354,6 +367,10 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     txt('history', total ? 'これまで ' + total + '問に回答  ·  要復習 ' + due.length + '問' : '回答履歴はまだありません');
     $('reviewBtn').disabled = !due.length;
     visible('continueBtn', Boolean(data.run && data.run.i < data.run.ids.length));
+    visible('continueGenerated', Boolean(data.generatedRun && data.generatedRun.i < data.generatedRun.ids.length));
+    const genCount = Object.values(data.generatedMarks).reduce((a,m)=>a+(m.n||0),0);
+    txt('generatedStats', '数値生成：'+templates.length+'種類の問題型'+(genCount?' · '+genCount+'問に回答':' · 解くたびに数値を変える'));
+
   }
   function isCalc(q) {
     const m = /^(la|ca)(\d+)$/.exec(q.base || q.id);
@@ -420,6 +437,8 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     window.scrollTo(0,0);
   }
   function start(mode, unit) {
+    if (mode === 'generated') return startGenerated();
+    activeRun = 'run';
     const pool = activePool();
     let picked;
     if (mode === 'review') {
@@ -444,12 +463,14 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     count();
   }
   function choose(x) {
-    const r = data.run;
+    const r = currentRun();
     if (!r || r.i >= r.ids.length || resultAt(r, r.i)) return;
     const q = runQuestion(r, r.i);
     if (!q) return;
     const correct = x === q.answer;
-    const mark = data.marks[q.id] ||= {n: 0, review: false, streak: 0};
+    const mark = r.mode === 'generated'
+      ? (data.generatedMarks[r.templateKeys[r.i]] ||= {n: 0, review: false, streak: 0})
+      : (data.marks[q.id] ||= {n: 0, review: false, streak: 0});
     mark.n++;
     if (!correct) { mark.review = true; mark.streak = 0; }
     else if (mark.review) {
@@ -461,11 +482,11 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     $('next').focus();
   }
   function show() {
-    const r = data.run;
+    const r = currentRun();
     if (!r) return home();
     if (r.i >= r.ids.length) return done();
     const q = runQuestion(r, r.i), result = resultAt(r, r.i);
-    if (!q) { data.run = null; return home(); }
+    if (!q) { data[activeRun] = null; sync(); return home(); }
     visible('menu', false); visible('play', true); visible('done', false); visible('editor', false); visible('focus',false);
     txt('mode', r.mode==='focus'&&r.unit?r.unit:modes[r.mode]);
     txt('position', (r.i + 1) + ' / ' + r.ids.length);
@@ -494,14 +515,17 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     }
   }
   function done() {
-    const r = data.run;
+    const r = currentRun();
     visible('menu', false); visible('play', false); visible('done', true); visible('editor', false); visible('focus',false);
     txt('score', r.log.filter(x => x.correct).length + ' / ' + r.ids.length);
-    txt('doneNote', pending().length ? '復習待ち ' + pending().length + '問。2回続けて正解すると復習リストから外れます。' : 'いま復習待ちの問題はありません。');
+    const generated = r.mode === 'generated';
+    visible('newGenerated', generated); visible('reviewAgain', !generated);
+    txt('doneNote', generated ? '次のセットでは苦手な問題型を優先します。標準問題の履歴は別に保持します。'
+      : pending().length ? '復習待ち ' + pending().length + '問。2回続けて正解すると復習リストから外れます。' : 'いま復習待ちの問題はありません。');
     $('reviewAgain').disabled = !pending().length;
   }
   function next() {
-    const r = data.run;
+    const r = currentRun();
     if (!r || !resultAt(r, r.i)) return;
     r.i++; sync(); show();
     if (r.i < r.ids.length) $('question').focus();
@@ -552,10 +576,11 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
       while (true) {
         const p = rndInt(-6, 7), q = rndInt(-6, 7), r = rndInt(-4, 4);
         if (p === q || r === 0 || r === p || r === q) continue;
-        const correct = fmtInt(p) + ' と ' + fmtInt(q);
+        const eigenPair = (a, b) => [a, b].sort((x, y) => x - y).map(fmtInt).join(' と ');
+        const correct = eigenPair(p, q);
         const cs = choiceSet(correct, [
-          fmtInt(p) + ' と ' + fmtInt(r), fmtInt(q) + ' と ' + fmtInt(r),
-          fmtInt(p + q) + ' と ' + fmtInt(p * q), fmtInt(p) + ' と ' + fmtInt(p + q)
+          eigenPair(p, r), eigenPair(q, r),
+          eigenPair(p + q, p * q), eigenPair(p, p + q), eigenPair(p, p)
         ]);
         if (!cs) continue;
         return {
@@ -624,7 +649,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     }},
     {name: '円板上の重積分（対称性）', subject: '微積分', topic: '重積分', gen() {
       while (true) {
-        const R = rndInt(1, 4), R2 = R * R, R4 = R2 * R2;
+        const R = rndInt(1, 12), R2 = R * R, R4 = R2 * R2;
         const useSum = Math.random() < 0.5;
         const q = useSum ? 2 : 4;
         const correct = piFmt(R4, q);
@@ -645,7 +670,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     }},
     {name: 'ガウス積分の導出', subject: '微積分', topic: '広義積分', gen() {
       while (true) {
-        const k = rndInt(1, 3), a = k * k;
+        const k = rndInt(1, 15), a = k * k;
         const correct = sqrtPiFmt(1, 2 * k);
         const cs = choiceSet(correct, ['√π', 'π/2', sqrtPiFmt(1, 4 * k)]);
         if (!cs) continue;
@@ -717,7 +742,7 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
     }},
     {name: '定積分の技巧（ベータ積分）', subject: '微積分', topic: '定積分の技巧', gen() {
       while (true) {
-        const m = rndInt(1, 3), n = rndInt(1, 3);
+        const m = rndInt(1, 6), n = rndInt(1, 6);
         const num = fact(m) * fact(n), den = fact(m + n + 1);
         const correct = rat(num, den);
         const cs = choiceSet(correct, [rat(1, m + n + 1), rat(1, m + n), rat(1, (m + 1) * (n + 1))]);
@@ -752,6 +777,81 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
       }
     }}
   ];
+  // Additional exact-arithmetic types: broad integer parameters, no numeric roundoff.
+  const nonzero = (limit = 9) => pickOne(Array.from({length:limit*2},(_,i)=>i<limit?i-limit:i-limit+1));
+  function integerChoices(v, wrongs = []) {
+    return choiceSet(fmtInt(v), wrongs.concat([v+1,v-1,v+2]).map(fmtInt));
+  }
+  templates.push(
+    {name:'連立方程式（2元）',subject:'線形代数',topic:'連立方程式',gen(){
+      const a=nonzero(), b=nonzero(), c=nonzero(), x=rndInt(-12,12), y=rndInt(-12,12);
+      const u=x+a*y, v=b*x+(a*b+c)*y;
+      const cs=integerChoices(y,[x,-y,v-b*u, u]);
+      return {question:'連立方程式 [[1, '+fmtInt(a)+'], ['+fmtInt(b)+', '+fmtInt(a*b+c)+']] · [x,y]ᵀ = ['+fmtInt(u)+', '+fmtInt(v)+']ᵀ の y は？',...cs,
+        reason:'第2式から第1式の '+fmtInt(b)+' 倍を引くと '+fmtInt(c)+'y = '+fmtInt(v-b*u)+'。よって y = '+fmtInt(y)+'。',
+        cue:'消去法：第2式 − b × 第1式。'};
+    }},
+    {name:'行列式（2次）',subject:'線形代数',topic:'行列式',gen(){
+      const a=rndInt(-15,15), b=nonzero(15), c=nonzero(15), d=rndInt(-15,15), det=a*d-b*c;
+      return {question:'A = [['+fmtInt(a)+', '+fmtInt(b)+'], ['+fmtInt(c)+', '+fmtInt(d)+']] の det A は？',...integerChoices(det,[a*d+b*c,b*c-a*d,a*d,b*c]),
+        reason:'ad−bc = '+fmtInt(a*d)+' − ('+fmtInt(b*c)+') = '+fmtInt(det)+'。',cue:'主対角の積 − 逆対角の積。'};
+    }},
+    {name:'直交射影の係数',subject:'線形代数',topic:'直交射影',gen(){
+      const a=nonzero(8), b=nonzero(8), x=rndInt(-12,12), y=rndInt(-12,12);
+      const n=a*x+b*y,d=a*a+b*b, value=rat(n,d);
+      return {question:'v = ('+fmtInt(x)+', '+fmtInt(y)+') を u = ('+fmtInt(a)+', '+fmtInt(b)+') の張る直線へ正射影すると ku になる。k は？',...choiceSet(value,[rat(n),rat(n,d*2),rat(-n,d),rat(n+d,d),rat(n-d,d),rat(n+2*d,d)]),
+        reason:'k=(v·u)/(u·u) = '+fmtInt(n)+'/'+d+' = '+value+'。',cue:'内積を方向ベクトルの長さの2乗で割る。'};
+    }},
+    {name:'行列の累乗と固有ベクトル',subject:'線形代数',topic:'固有ベクトル',gen(){
+      const l=pickOne([-7,-6,-5,-4,-3,-2,2,3,4,5,6,7]), k=rndInt(2,8), value=l**k;
+      return {question:'Av = '+fmtInt(l)+'v、v≠0 のとき、A'+sup(k)+'v = cv を満たす c は？',...integerChoices(value,[l*k,l**(k-1),-value,k**2]),
+        reason:'Av=λv なら Aᵏv=λᵏv。c = '+powFmt(l,k)+' = '+fmtInt(value)+'。',cue:'固有ベクトルに行列を掛けると固有値倍になる。'};
+    }},
+    {name:'多項式の微分',subject:'微積分',topic:'微分',gen(){
+      const a=nonzero(12),b=nonzero(12),c=rndInt(-20,20),x=rndInt(-6,6),n=rndInt(2,5);
+      const v=n*a*x**(n-1)+b;
+      return {question:'f(x) = '+polyTerm(a,'x'+sup(n),true)+polyTerm(b,'x',false)+(c<0?' − '+Math.abs(c):' + '+c)+' の f′('+fmtInt(x)+') は？',...integerChoices(v,[a*x**(n-1)+b,n*a*x**n+b,n*a*x**(n-1),v+c]),
+        reason:'f′(x) = '+polyTerm(n*a,'x'+sup(n-1),true)+(b<0?' − '+Math.abs(b):' + '+b)+'。代入すると '+fmtInt(v)+'。',cue:'指数を掛けて1つ下げる。定数項の微分は0。'};
+    }},
+    {name:'偏微分（2変数）',subject:'微積分',topic:'偏微分',gen(){
+      const a=nonzero(10),b=nonzero(10),c=nonzero(10),x=rndInt(-8,8),y=rndInt(-8,8),dx=2*a*x+b*y;
+      return {question:'f(x,y) = '+polyTerm(a,'x²',true)+polyTerm(b,'xy',false)+polyTerm(c,'y²',false)+' の ∂f/∂x を点 ('+fmtInt(x)+', '+fmtInt(y)+') で評価すると？',...integerChoices(dx,[b*x+2*c*y,2*a*x+b*x,2*a*x,dx+2*c*y]),
+        reason:'yを定数として微分すると ∂f/∂x = '+polyTerm(2*a,'x',true)+polyTerm(b,'y',false)+'。点を代入して '+fmtInt(dx)+'。',cue:'xで微分するときはyを定数とみなす。'};
+    }},
+    {name:'三角領域の重積分',subject:'微積分',topic:'重積分',gen(){
+      const a=rndInt(1,12),b=rndInt(1,12),c=nonzero(12), num=c*a*b, value=rat(num,2);
+      return {question:'領域 D: x≥0, y≥0, x/'+a+' + y/'+b+' ≤ 1 で ∬D '+fmtInt(c)+' dxdy の値は？',...choiceSet(value,[rat(num),rat(num,4),rat(-num,2),rat(num,3)]),
+        reason:'被積分関数は定数。領域の面積は '+a+' × '+b+'/2。したがって積分値は '+value+'。',cue:'積分領域を描き、定数と面積を掛ける。'};
+    }},
+    {name:'多項式の定積分',subject:'微積分',topic:'定積分の技巧',gen(){
+      const n=rndInt(1,5),a=nonzero(10),b=nonzero(10),t=rndInt(1,8);
+      const den=n+1, num=a*t**den+b*t*den, value=rat(num,den);
+      return {question:'∫₀^'+t+' ('+polyTerm(a,n===1?'x':'x'+sup(n),true)+(b<0?' − '+Math.abs(b):' + '+b)+') dx の値は？',...choiceSet(value,[rat(a*t**den+b*t),rat(a*t**den,den),rat(num+den,den),rat(num-den,den),rat(num+2*den,den)]),
+        reason:'原始関数は '+rat(a,den)+'·x'+sup(den)+' + ('+fmtInt(b)+')x。0と'+t+'を代入して差を取ると '+value+'。',cue:'指数を1つ増やしてその指数で割り、上下限の差を取る。'};
+    }}
+  );
+  // Each generated set stores its own question snapshots; regular history stays separate.
+  function startGenerated() {
+    if (data.generatedRun && data.generatedRun.i < data.generatedRun.ids.length) {
+      if (!window.confirm('途中の数値生成セットを新しい6問に置き換えますか？ 標準演習はそのままです。')) {
+        activeRun = 'generatedRun'; show(); return;
+      }
+    }
+    const chosen = shuffle(SUBJECTS.flatMap(subject => {
+      const priority = t => data.generatedMarks[t.name]?.review ? 0 : !data.generatedMarks[t.name]?.n ? 1 : 2;
+      return shuffle(templates.filter(t=>t.subject===subject)).sort((a,b)=>priority(a)-priority(b)).slice(0,3);
+    }));
+    const snap={}, ids=[], templateKeys=[];
+    chosen.forEach((t,i)=>{
+      let q;
+      for(let tries=0;tries<40;tries++){q=generateFrom(templates.indexOf(t)); if(q.question!==data.lastGenerated[t.name] && !questionErrors(q).length) break;}
+      if(questionErrors(q).length) throw new Error('数値生成の検証に失敗しました');
+      data.lastGenerated[t.name]=q.question;
+      const id='g'+i; ids.push(id); templateKeys.push(t.name); snap[id]=snapshotOf({...q,id});
+    });
+    data.generatedRun={mode:'generated',ids,templateKeys,orders:ids.map(()=>shuffle([0,1,2,3])),i:0,log:[],snap};
+    activeRun='generatedRun'; sync(); show();
+  }
   let editorMsg = '';
   let formMode = null;
   let previewDraft = null;
@@ -1122,7 +1222,8 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => start(b.dataset.mode)));
   document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', home));
   $('next').addEventListener('click', next);
-  $('continueBtn').addEventListener('click', show);
+  $('continueBtn').addEventListener('click', () => { activeRun='run'; show(); });
+  $('continueGenerated').addEventListener('click', () => { activeRun='generatedRun'; show(); });
   $('editBtn').addEventListener('click', openEditor);
   $('focusBtn').addEventListener('click',openFocus);
   $('addQuestion').addEventListener('click', () => openForm({kind: 'new'}));
@@ -1144,9 +1245,10 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
   $('filterText').addEventListener('input', refreshEditor);
   document.addEventListener('keydown', e => {
     if ($('play').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (/^[1-4]$/.test(e.key) && !resultAt(data.run, data.run.i)) {
+    const r = currentRun();
+    if (r && /^[1-4]$/.test(e.key) && !resultAt(r, r.i)) {
       e.preventDefault();
-      const order = data.run.orders?.[data.run.i] || [0, 1, 2, 3];
+      const order = r.orders?.[r.i] || [0, 1, 2, 3];
       choose(order[Number(e.key) - 1]);
     }
   });
@@ -1155,5 +1257,6 @@ fieldset.field{border:0;padding:0;margin:0 0 12px;min-width:0}
 })();
 </script>
 </body></html>
+
 
 
